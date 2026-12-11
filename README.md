@@ -20,7 +20,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | pstack relies on (Cursor) | tstack uses (Claude Code) |
 | --- | --- |
 | `Task` tool: `generalPurpose`, `run_in_background`, `resume` | `Agent` tool: `general-purpose`, background by default; `SendMessage` to resume |
-| Model slugs with effort, such as `claude-opus-5-5-xhigh-fast` | `model` and `effort`, such as `opus xhigh` |
+| Model slugs that carry the effort level | `model` and `effort` |
 | Read-only subagent (`readonly: true`) | Bundled `tstack:reviewer` agent that cannot Edit or Write\* |
 | Todo list | Task tools (`TaskCreate`), which `/setup-tstack` turns on |
 | `AskQuestion` | `AskUserQuestion` |
@@ -29,12 +29,12 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |
-| Review panel with a Gemini seat | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
+| Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
 | A skill's own absolute path | `${CLAUDE_SKILL_DIR}` |
 | `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
 | Bugbot | Any review bot |
-| The cursor-team-kit plugin | The three skills pstack uses (`deslop`, `control-ui`, `control-cli`), bundled |
+| The cursor-team-kit plugin | The cursor-team-kit skills pstack uses, bundled |
 | Automations | None; those steps are skipped\* |
 
 \* Not done yet.
@@ -58,7 +58,7 @@ The script renders upstream at the new commit and at the Upstream pin (`sync/ups
 ## Not done yet
 
 - The daily GitHub Actions Sync that opens Review PRs.
-- The items marked \* above, and the other Residual terms the first Sync reports.
+- The items marked \* above.
 
 ## License
 

@@ -7,7 +7,7 @@ tstack is a modified copy of other people's work, maintained by Seong Yong-ju at
 | Work | Author | License | Files here |
 | --- | --- | --- | --- |
 | [pstack](https://github.com/cursor/plugins/tree/main/pstack), including poteto-mode | Lauren Tan (poteto) | MIT, [`LICENSE`](LICENSE) | Everything not listed below |
-| [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | Cursor | MIT, [`LICENSE-cursor-team-kit`](LICENSE-cursor-team-kit) | `skills/deslop/`, `skills/control-ui/`, `skills/control-cli/` |
+| [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | Cursor | MIT, [`LICENSE-cursor-team-kit`](LICENSE-cursor-team-kit) | The skills listed under `importedSkills` in [`sync/upstream.json`](https://github.com/sei40kr/tomato-mode/blob/main/sync/upstream.json) |
 
 Text that speaks in the first person, such as the guide in `docs/guide/`, is Lauren Tan's.
 
