@@ -49,8 +49,8 @@ Besides that:
 ## Sync
 
 ```
-node sync/sync.mjs [--ref <upstream ref>]   # import upstream into plugins/tstack
-node --test sync/                            # test the sync script
+bun sync/sync.mjs [--ref <upstream ref>]   # import upstream into plugins/tstack
+bun test sync/                              # test the sync script
 ```
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: upstream's own Cursor term list (parsed from its harness generator) plus the terms in `sync/rules.mjs`, minus `ALLOWED`. It exits 1 when a Sync needs a Review PR: a merge conflict, a Residual term, or a change in the set of Imported skills.

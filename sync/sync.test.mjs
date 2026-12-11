@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { test } from "bun:test";
 import { importedSkills, merge, rename, rewrite, upstreamTerms } from "./sync.mjs";
 
 const buf = (text) => Buffer.from(text);
@@ -44,7 +44,7 @@ test("importedSkills follows quoted names transitively and skips excluded edges"
   assert.deepEqual(importedSkills(files), ["control-ui", "deslop", "helper"]);
 });
 
-test("merge keeps a local edit upstream did not touch, takes upstream edits, and marks a clash", () => {
+test("merge keeps a local edit upstream did not touch, takes upstream edits, and marks a clash", async () => {
   const dir = mkdtempSync(join(tmpdir(), "tstack-test-"));
   try {
     writeFileSync(join(dir, "kept.md"), "local edit\n");
@@ -53,7 +53,7 @@ test("merge keeps a local edit upstream did not touch, takes upstream edits, and
     writeFileSync(join(dir, "gone.md"), "x\n");
     const base = new Map([["kept.md", buf("a\n")], ["taken.md", buf("a\n")], ["clash.md", buf("a\n")], ["gone.md", buf("x\n")]]);
     const theirs = new Map([["kept.md", buf("a\n")], ["taken.md", buf("b\n")], ["clash.md", buf("theirs\n")], ["new.md", buf("n\n")]]);
-    const conflicts = merge(dir, base, theirs);
+    const conflicts = await merge(dir, base, theirs);
     assert.equal(readFileSync(join(dir, "kept.md"), "utf8"), "local edit\n");
     assert.equal(readFileSync(join(dir, "taken.md"), "utf8"), "b\n");
     assert.match(readFileSync(join(dir, "clash.md"), "utf8"), /<<<<<<< tstack/);

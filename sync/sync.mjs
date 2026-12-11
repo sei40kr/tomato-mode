@@ -1,20 +1,19 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Sync: import cursor/plugins' pstack, plus the cursor-team-kit skills it depends on, into plugins/tstack.
 //
-// Usage: node sync/sync.mjs [--ref <upstream ref>]
+// Usage: bun sync/sync.mjs [--ref <upstream ref>]
 //
 // Each upstream file is rendered (selected, renamed, rewritten), then merged three ways against what is in
 // plugins/tstack, with the rendering of the Upstream pin as the base. A local edit survives until upstream
 // changes the same lines. Exits 1 when a Sync needs a Review PR: a conflict, a Residual term, or a change
 // in the set of imported skills.
-import { execFileSync, spawnSync } from "node:child_process";
+import { $ } from "bun";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { ALLOWED, CURSOR_RULES, EXCLUDED_EDGES, IGNORED_UPSTREAM_TERMS, RENAMES } from "./rules.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "plugins", "tstack");
 const PIN = join(ROOT, "sync", "upstream.json");
 const CACHE = join(ROOT, ".cache", "cursor-plugins.git");
@@ -25,24 +24,18 @@ const GENERATOR = "scripts/generate-pstack-harness-trees.mjs";
 // README.md is the author's first-person pitch for pstack; NOTICE.md and the repository README stand in for it.
 const PSTACK_KEPT = /^pstack\/(skills\/|agents\/|docs\/guide\/|LICENSE$)/;
 
-const git = (...args) => execFileSync("git", ["--git-dir", CACHE, ...args], { maxBuffer: 1 << 30 });
-
-function fetchUpstream(ref) {
-  if (!existsSync(CACHE)) execFileSync("git", ["clone", "--bare", "--quiet", REPOSITORY, CACHE], { stdio: "inherit" });
-  git("fetch", "--quiet", "origin", ref);
-  return git("rev-parse", "FETCH_HEAD").toString().trim();
+async function fetchUpstream(ref) {
+  if (!existsSync(CACHE)) await $`git clone --bare --quiet ${REPOSITORY} ${CACHE}`;
+  await $`git --git-dir ${CACHE} fetch --quiet origin ${ref}`;
+  return (await $`git --git-dir ${CACHE} rev-parse FETCH_HEAD`.text()).trim();
 }
 
 // The upstream files tstack can draw from at `commit`, keyed by repository path.
-function readUpstream(commit) {
-  const paths = git("ls-tree", "-r", "-z", "--name-only", commit, "--", "pstack", "cursor-team-kit/skills", "cursor-team-kit/LICENSE", GENERATOR)
-    .toString()
-    .split("\0")
-    .filter(Boolean);
-  const out = execFileSync("git", ["--git-dir", CACHE, "cat-file", "--batch"], {
-    input: paths.map((path) => `${commit}:${path}`).join("\n") + "\n",
-    maxBuffer: 1 << 30,
-  });
+async function readUpstream(commit) {
+  const listed = await $`git --git-dir ${CACHE} ls-tree -r -z --name-only ${commit} -- pstack cursor-team-kit/skills cursor-team-kit/LICENSE ${GENERATOR}`.text();
+  const paths = listed.split("\0").filter(Boolean);
+  const request = Buffer.from(paths.map((path) => `${commit}:${path}\n`).join(""));
+  const out = Buffer.from(await $`git --git-dir ${CACHE} cat-file --batch < ${request}`.arrayBuffer());
   const files = new Map();
   let at = 0;
   for (const path of paths) {
@@ -136,7 +129,7 @@ function write(file, bytes) {
 
 // Three-way merges `theirs` into `dir`, with `base` as the common ancestor. Returns the conflicts; a text
 // conflict is written with git's markers, any other one keeps the local file.
-export function merge(dir, base, theirs) {
+export async function merge(dir, base, theirs) {
   const conflicts = [];
   const scratch = mkdtempSync(join(tmpdir(), "tstack-sync-"));
   const temp = (name, bytes) => (writeFileSync(join(scratch, name), bytes ?? ""), join(scratch, name));
@@ -154,10 +147,11 @@ export function merge(dir, base, theirs) {
         conflicts.push(`${path}: changed here and upstream; kept the local file`);
         continue;
       }
-      const result = spawnSync("git", ["merge-file", "-p", "-L", "tstack", "-L", "upstream pin", "-L", "upstream", temp("ours", ours), temp("base", b), temp("theirs", t)], { maxBuffer: 1 << 28 });
-      if (result.status === null || result.status > 127) throw new Error(`git merge-file failed on ${path}: ${result.stderr}`);
-      write(file, result.stdout);
-      if (result.status > 0) conflicts.push(`${path}: ${result.status} conflict(s) marked in the file`);
+      // Exits with the number of conflicts, or above 127 on an error.
+      const { exitCode, stdout, stderr } = await $`git merge-file -p -L tstack -L ${"upstream pin"} -L upstream ${temp("ours", ours)} ${temp("base", b)} ${temp("theirs", t)}`.quiet().nothrow();
+      if (exitCode > 127) throw new Error(`git merge-file failed on ${path}: ${stderr}`);
+      write(file, stdout);
+      if (exitCode > 0) conflicts.push(`${path}: ${exitCode} conflict(s) marked in the file`);
     }
   } finally {
     rmSync(scratch, { recursive: true, force: true });
@@ -191,15 +185,15 @@ export function residualTerms(dir, paths, terms) {
 // The last committed Sync: its pin, and its rendering by the sync code and rules of that commit. Rendering
 // with today's rules instead would hide a rule change from every file upstream has not changed since.
 async function lastSync() {
-  const show = (rev, path) => execFileSync("git", ["-C", ROOT, "show", `${rev}:${path}`]);
-  const rev = execFileSync("git", ["-C", ROOT, "log", "-1", "--format=%H", "--", "sync/upstream.json"]).toString().trim();
+  const show = (rev, path) => $`git -C ${ROOT} show ${rev}:${path}`.arrayBuffer();
+  const rev = (await $`git -C ${ROOT} log -1 --format=%H -- sync/upstream.json`.text()).trim();
   if (!rev) return { base: new Map() };
-  const pin = JSON.parse(show(rev, "sync/upstream.json").toString("utf8"));
+  const pin = JSON.parse(new TextDecoder().decode(await show(rev, "sync/upstream.json")));
   const dir = mkdtempSync(join(tmpdir(), "tstack-sync-"));
   try {
-    for (const name of ["sync.mjs", "rules.mjs"]) writeFileSync(join(dir, name), show(rev, `sync/${name}`));
-    const then = await import(pathToFileURL(join(dir, "sync.mjs")).href);
-    const files = readUpstream(pin.commit);
+    for (const name of ["sync.mjs", "rules.mjs"]) writeFileSync(join(dir, name), Buffer.from(await show(rev, `sync/${name}`)));
+    const then = await import(join(dir, "sync.mjs"));
+    const files = await readUpstream(pin.commit);
     return { pin, base: then.render(files, then.importedSkills(files)) };
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -208,13 +202,13 @@ async function lastSync() {
 
 async function main() {
   const ref = process.argv.includes("--ref") ? process.argv[process.argv.indexOf("--ref") + 1] : "main";
-  const commit = fetchUpstream(ref);
+  const commit = await fetchUpstream(ref);
   const { pin, base } = await lastSync();
-  const files = readUpstream(commit);
+  const files = await readUpstream(commit);
   const imported = importedSkills(files);
   const theirs = render(files, imported);
 
-  const conflicts = merge(OUT, base, theirs);
+  const conflicts = await merge(OUT, base, theirs);
   const terms = [
     ...upstreamTerms(files.get(GENERATOR).toString("utf8")),
     ...CURSOR_RULES.filter((rule) => rule.term).map((rule) => ({ key: rule.term.source, re: rule.term })),
@@ -231,4 +225,4 @@ async function main() {
   if (conflicts.length > 0 || residuals.length > 0 || importsChanged) process.exit(1);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (import.meta.main) await main();
