@@ -13,6 +13,8 @@ Terms in this README (Sync, Substitution, Residual term, Gap, and the rest) are 
 
 Claude Code leaves auto-update off for third-party marketplaces. Turn it on in `/plugin` → Marketplaces → `tomato-mode`, or update by hand with `claude plugin update tstack@tomato-mode`.
 
+To run every task under `/tstack:tomato-mode`, pick the `tstack:Tomato` output style in `/output-style`, or set `"outputStyle": "tstack:Tomato"` in your settings. Picking `Default` turns it off.
+
 ## Differences from pstack
 
 pstack relies on Cursor features. tstack replaces each with the Claude Code feature that does the same job:
@@ -24,7 +26,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Read-only subagent (`readonly: true`) | Bundled `tstack:reviewer` agent that cannot Edit or Write\* |
 | Todo list | Task tools (`TaskCreate`), which `/setup-tstack` turns on |
 | `AskQuestion` | `AskUserQuestion` |
-| Custom Mode | Output style that sends each new task to `/tstack:tomato-mode`\* |
+| Custom Mode | Output style `tstack:Tomato`, which runs each new task under `/tstack:tomato-mode` |
 | Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, imported from `~/.claude/CLAUDE.md` |
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
