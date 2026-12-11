@@ -1,6 +1,6 @@
 # tomato-mode
 
-A fork of pstack from cursor/plugins, rewritten in place so its skills speak Claude Code's terms.
+A fork of pstack from cursor/plugins, published as the tstack plugin and rewritten in place so its skills speak Claude Code's terms.
 
 ## Language
 
@@ -13,7 +13,7 @@ A cursor-team-kit skill that pstack depends on, directly or through another **Im
 _Avoid_: dependency, team-kit skill
 
 **Mode**:
-The state, entered and left by the user, in which every new task goes through poteto-mode. It stands in for Cursor's Custom Mode.
+The state, entered and left by the user, in which every new task goes through the tomato-mode skill. It stands in for Cursor's Custom Mode.
 _Avoid_: Custom Mode, output style
 
 **Upstream pin**:
@@ -33,7 +33,7 @@ One import of the **Upstream** diff since the **Upstream pin**. It ends in an au
 _Avoid_: pull, update
 
 **Substitution**:
-A mechanical one-to-one replacement of a **Cursor term** with its Claude Code counterpart, applied to every **Sync**.
+A mechanical one-to-one replacement, applied to every **Sync**: a **Cursor term** with its Claude Code counterpart, or an **Upstream** name with its tstack name.
 _Avoid_: translation, mapping
 
 **Residual term**:
