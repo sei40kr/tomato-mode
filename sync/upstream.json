@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/cursor/plugins",
+  "commit": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+  "importedSkills": [
+    "control-cli",
+    "control-ui",
+    "deslop"
+  ]
+}

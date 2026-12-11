@@ -1,0 +1,12 @@
+{
+  "name": "tomato-mode",
+  "owner": { "name": "sei40kr" },
+  "description": "tstack, a fork of pstack rewritten for Claude Code.",
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./plugins/tstack",
+      "description": "pstack for Claude Code: rigorous agent workflows rewritten in Claude Code terms."
+    }
+  ]
+}
