@@ -17,7 +17,7 @@ The state, entered and left by the user, in which every new task goes through th
 _Avoid_: Custom Mode, output style
 
 **Upstream pin**:
-The **Upstream** commit the last **Sync** imported, one per upstream plugin. The next **Sync** takes the **Upstream** diff from it.
+The cursor/plugins commit the last **Sync** imported. The next **Sync** takes the **Upstream** diff from it.
 _Avoid_: base, last sync, version
 
 **Review PR**:
