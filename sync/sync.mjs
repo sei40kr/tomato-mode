@@ -22,7 +22,8 @@ const REPOSITORY = "https://github.com/cursor/plugins";
 const HOME = "https://github.com/sei40kr/tomato-mode";
 const GENERATOR = "scripts/generate-pstack-harness-trees.mjs";
 // docs/harness holds the Cursor-to-Claude-Code adapter, which tstack replaces by rewriting (ADR 0001).
-const PSTACK_KEPT = /^pstack\/(skills\/|agents\/|docs\/guide\/|README\.md$|LICENSE$)/;
+// README.md is the author's first-person pitch for pstack; NOTICE.md and the repository README stand in for it.
+const PSTACK_KEPT = /^pstack\/(skills\/|agents\/|docs\/guide\/|LICENSE$)/;
 
 const git = (...args) => execFileSync("git", ["--git-dir", CACHE, ...args], { maxBuffer: 1 << 30 });
 
@@ -89,7 +90,16 @@ export function rewrite(path, text) {
 function manifest(bytes) {
   // No version: Claude Code then updates the plugin on every commit of this repository.
   const { version, ...upstream } = JSON.parse(bytes.toString("utf8"));
-  const out = { ...upstream, name: "tstack", homepage: HOME, repository: HOME, keywords: upstream.keywords?.map(rename) };
+  const out = {
+    ...upstream,
+    name: "tstack",
+    description: "A fork of pstack by Lauren Tan, rewritten for Claude Code: rigorous agent workflows you can parallelize with confidence.",
+    // The author of this fork; NOTICE.md credits the upstream authors.
+    author: { name: "Seong Yong-ju", url: "https://github.com/sei40kr" },
+    homepage: HOME,
+    repository: HOME,
+    keywords: upstream.keywords?.map(rename),
+  };
   return Buffer.from(JSON.stringify(out, null, 2) + "\n");
 }
 
@@ -178,15 +188,31 @@ export function residualTerms(dir, paths, terms) {
   return found;
 }
 
-function main() {
+// The last committed Sync: its pin, and its rendering by the sync code and rules of that commit. Rendering
+// with today's rules instead would hide a rule change from every file upstream has not changed since.
+async function lastSync() {
+  const show = (rev, path) => execFileSync("git", ["-C", ROOT, "show", `${rev}:${path}`]);
+  const rev = execFileSync("git", ["-C", ROOT, "log", "-1", "--format=%H", "--", "sync/upstream.json"]).toString().trim();
+  if (!rev) return { base: new Map() };
+  const pin = JSON.parse(show(rev, "sync/upstream.json").toString("utf8"));
+  const dir = mkdtempSync(join(tmpdir(), "tstack-sync-"));
+  try {
+    for (const name of ["sync.mjs", "rules.mjs"]) writeFileSync(join(dir, name), show(rev, `sync/${name}`));
+    const then = await import(pathToFileURL(join(dir, "sync.mjs")).href);
+    const files = readUpstream(pin.commit);
+    return { pin, base: then.render(files, then.importedSkills(files)) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+async function main() {
   const ref = process.argv.includes("--ref") ? process.argv[process.argv.indexOf("--ref") + 1] : "main";
-  const pin = existsSync(PIN) ? JSON.parse(readFileSync(PIN, "utf8")) : undefined;
   const commit = fetchUpstream(ref);
+  const { pin, base } = await lastSync();
   const files = readUpstream(commit);
   const imported = importedSkills(files);
   const theirs = render(files, imported);
-  const old = pin && readUpstream(pin.commit);
-  const base = old ? render(old, importedSkills(old)) : new Map();
 
   const conflicts = merge(OUT, base, theirs);
   const terms = [
@@ -205,4 +231,4 @@ function main() {
   if (conflicts.length > 0 || residuals.length > 0 || importsChanged) process.exit(1);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -1,6 +1,6 @@
 # tomato-mode
 
-A Claude Code marketplace that ships **tstack**, a fork of Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack). pstack is written for Cursor. tstack rewrites its skills in place so they name Claude Code's tools, fields, and paths, instead of asking the agent to translate Cursor names at run time ([ADR 0001](docs/adr/0001-rewrite-skills-in-place.md)).
+A Claude Code marketplace that ships **tstack**, a fork of Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack). It is not affiliated with or endorsed by Lauren Tan or Cursor. pstack is written for Cursor. tstack rewrites its skills in place so they name Claude Code's tools, fields, and paths, instead of asking the agent to translate Cursor names at run time ([ADR 0001](docs/adr/0001-rewrite-skills-in-place.md)).
 
 Terms in this README (Sync, Substitution, Residual term, Gap, and the rest) are defined in [GLOSSARY.md](GLOSSARY.md).
 
@@ -25,9 +25,10 @@ Claude Code leaves auto-update off for third-party marketplaces. Turn it on in `
 | cursor-team-kit | Separate plugin | Only the skills pstack depends on are carried (Imported skills, found by `sync/`) |
 | Model settings | `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, imported from `~/.claude/CLAUDE.md` |
 | Version | Semver in `plugin.json` | None; Claude Code tracks the commit SHA |
-| Excluded | — | `pstack/automations/`, `pstack/assets/`, `docs/harness/` |
+| `plugin.json` author | Lauren Tan | Seong Yong-ju; upstream authors are credited in `NOTICE.md` |
+| Excluded | — | pstack's `README.md`, `automations/`, `assets/`, `docs/harness/` |
 
-Names that refer to the author, such as "poteto's agent style", and the license notices are kept as upstream wrote them.
+Names that refer to the author, such as "poteto's agent style", and the license notices are kept as upstream wrote them. [`plugins/tstack/NOTICE.md`](plugins/tstack/NOTICE.md) ships with the plugin and records where it came from and what changed.
 
 ## Concept mapping
 
@@ -64,7 +65,7 @@ node sync/sync.mjs [--ref <upstream ref>]   # import upstream into plugins/tstac
 node --test sync/                            # test the sync script
 ```
 
-The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. It then reports Residual terms: upstream's own Cursor term list (parsed from its harness generator) plus the terms in `sync/rules.mjs`, minus `ALLOWED`. It exits 1 when a Sync needs a Review PR: a merge conflict, a Residual term, or a change in the set of Imported skills.
+The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: upstream's own Cursor term list (parsed from its harness generator) plus the terms in `sync/rules.mjs`, minus `ALLOWED`. It exits 1 when a Sync needs a Review PR: a merge conflict, a Residual term, or a change in the set of Imported skills.
 
 ## Not done yet
 
@@ -73,4 +74,6 @@ The script renders upstream at the new commit and at the Upstream pin (`sync/ups
 
 ## License
 
-pstack is MIT-licensed, © 2026 Lauren Tan (`plugins/tstack/LICENSE`). The Imported skills from cursor-team-kit are MIT-licensed, © 2026 Cursor (`plugins/tstack/LICENSE-cursor-team-kit`).
+MIT, © 2026 Seong Yong-ju ([LICENSE](LICENSE)).
+
+`plugins/tstack/` is derived from pstack (including poteto-mode), MIT, © 2026 Lauren Tan, and from cursor-team-kit, MIT, © 2026 Cursor. Their notices are kept in [`plugins/tstack/LICENSE`](plugins/tstack/LICENSE) and [`plugins/tstack/LICENSE-cursor-team-kit`](plugins/tstack/LICENSE-cursor-team-kit).

@@ -1,9 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tstack",
-  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+  "description": "A fork of pstack by Lauren Tan, rewritten for Claude Code: rigorous agent workflows you can parallelize with confidence.",
   "author": {
-    "name": "Lauren Tan"
+    "name": "Seong Yong-ju",
+    "url": "https://github.com/sei40kr"
   },
   "homepage": "https://github.com/sei40kr/tomato-mode",
   "repository": "https://github.com/sei40kr/tomato-mode",

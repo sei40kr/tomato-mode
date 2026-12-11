@@ -103,6 +103,11 @@ export const CURSOR_RULES = [
     term: /subagent_type: "comment-sicko"/,
     rewrites: [[/subagent_type: "comment-sicko"/g, 'subagent_type: "tstack:comment-sicko"']],
   },
+  {
+    // pstack's README is not imported (see sync.mjs), so links to it would break.
+    term: /\]\((\.\.\/)*README\.md\)/,
+    rewrites: [[/The \[README\]\(\.\.\/\.\.\/README\.md\) and \[guide page 1\]\(([^)]*)\) have/g, "[Guide page 1]($1) has"]],
+  },
   // Gaps: no rewrite, so every occurrence is a Residual term until fixed by hand or allowed below.
   { term: /environment: "(cloud|local)"|cloud_base_branch|file_attachments|Cursor cloud agent/, rewrites: [] },
   { term: /\bAutomations?\b|update_state|SendToUser|api2\.cursor\.sh/, rewrites: [] },
