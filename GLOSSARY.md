@@ -5,8 +5,16 @@ A fork of pstack from cursor/plugins, rewritten in place so its skills speak Cla
 ## Language
 
 **Upstream**:
-What tomato-mode tracks: the source of the pstack plugin in cursor/plugins, plus the cursor-team-kit skills pstack refers to.
+What tomato-mode tracks: the source of the pstack plugin in cursor/plugins, plus the **Imported skills**.
 _Avoid_: origin, pstack-claude, the generated Claude Code tree
+
+**Imported skill**:
+A cursor-team-kit skill that pstack depends on, directly or through another **Imported skill**. tomato-mode carries no other cursor-team-kit skill.
+_Avoid_: dependency, team-kit skill
+
+**Mode**:
+The state, entered and left by the user, in which every new task goes through poteto-mode. It stands in for Cursor's Custom Mode.
+_Avoid_: Custom Mode, output style
 
 **Upstream pin**:
 The **Upstream** commit the last **Sync** imported, one per upstream plugin. The next **Sync** takes the **Upstream** diff from it.
