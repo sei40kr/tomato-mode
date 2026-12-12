@@ -10,7 +10,7 @@ When the task matches no playbook, design one. The deliverable before any code i
 
 ## Start
 
-Open a TaskCreate task list whose first item is to read the Principles section of the **tomato-mode** skill. Then add the phases below as todos.
+Open a task list whose first item is to read the Principles section of the **tomato-mode** skill. Then add the phases below as tasks.
 
 ## Phase A: Frame
 

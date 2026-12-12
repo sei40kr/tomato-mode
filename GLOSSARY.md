@@ -33,11 +33,15 @@ One import of the **Upstream** diff since the **Upstream pin**. It ends in an au
 _Avoid_: pull, update
 
 **Substitution**:
-A mechanical one-to-one replacement, applied to every **Sync**: a **Cursor term** with its Claude Code counterpart, or an **Upstream** name with its tstack name.
+A mechanical one-to-one replacement of a path, a name, or an identifier, applied to every **Sync** after the **Patches**: a Cursor path or identifier with its Claude Code counterpart, or an **Upstream** name with its tstack name. A change to a sentence is a **Patch**, never a **Substitution**.
 _Avoid_: translation, mapping
 
+**Patch**:
+A change to the wording of an **Upstream** sentence, kept as a diff against the **Upstream** text and applied before **Substitution** on every **Sync**. When **Upstream** changes the lines it touches, it stops applying and the **Sync** becomes a **Review PR**, so the change is never lost silently.
+_Avoid_: hand edit, local edit
+
 **Residual term**:
-A **Cursor term** still present after **Substitution**. One is enough to turn a **Sync** into a **Review PR**.
+A **Cursor term** still present after the **Patches** and **Substitution**. One is enough to turn a **Sync** into a **Review PR**.
 
 **Gap**:
 A Cursor feature with no one-to-one Claude Code counterpart, so no **Substitution** can cover it.

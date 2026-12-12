@@ -1,0 +1,13 @@
+Claude Code has no built-in create-skill; the skill-creator skill is installed separately.
+
+--- a/skills/tomato-mode/playbooks/authoring-a-skill.md
++++ b/skills/tomato-mode/playbooks/authoring-a-skill.md
+@@ -2,7 +2,7 @@
+ 
+ **You own the skill's voice.**
+ 
+-1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
++1. Use the **skill-creator** skill to author SKILL.md files. It is not part of tstack, so install it first if it is missing.
+ 2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
+ 3. Test cases if structural. Skip if subjective.
+ 4. Run **Opening a PR**.

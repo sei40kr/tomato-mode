@@ -1,6 +1,6 @@
 ---
 name: tomato-help
-description: Guides users through tstack setup, /tomato-mode, and picking the skill, playbook, or principle for a task. Type /tomato-help with a question.
+description: "Guides users through tstack setup, /tomato-mode, and picking the skill, playbook, or principle for a task. Type /tomato-help with a question."
 disable-model-invocation: true
 ---
 
@@ -43,7 +43,7 @@ Installing changes nothing until the user invokes a skill. Only `/setup-tstack` 
 
 If cost is the worry, say where the tokens go and how to spend fewer. tstack spends extra tokens on subagents and review panels. Rerun `/setup-tstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/tomato-mode` for work that needs rigor.
 
-tstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install tstack@tomato-mode`. There, each command takes a `tstack:` prefix, such as `/tstack:tomato-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as review bot or Automations, is skipped with a one-line note.
+tstack is built for Claude Code. Install it with `/plugin marketplace add sei40kr/tomato-mode`, then `/plugin install tstack@tomato-mode`. Each command takes a `tstack:` prefix, such as `/tstack:tomato-mode`. A step that needs a feature only Cursor has is skipped with a one-line note.
 
 Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/tomato-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
 
@@ -115,8 +115,7 @@ Close calls:
 
 Not in tstack:
 
-- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.
-- `/loop` and `skill-creator` are Cursor built-ins.
+- `/loop` is built into Claude Code, and `skill-creator` is a separate skill.
 - tstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 
 ## Playbooks and principles

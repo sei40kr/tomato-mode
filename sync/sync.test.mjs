@@ -3,26 +3,17 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "bun:test";
-import { importedSkills, merge, rename, rewrite, upstreamTerms } from "./sync.mjs";
+import { applyPatches, importedSkills, merge, rename, renderMarkdown, upstreamTerms } from "./sync.mjs";
 
 const buf = (text) => Buffer.from(text);
 
-test("rewrite fixes the article in front of Task and keeps the Agent call fields", () => {
-  assert.equal(rewrite("skills/x/SKILL.md", "Start a Task subagent with `subagent_type: generalPurpose`."), "Start an Agent subagent with `subagent_type: general-purpose`.");
-});
-
-test("rewrite keeps the article right for a backquoted Task and a todolist", () => {
-  assert.equal(rewrite("a.md", "pass to a `Task` subagent. Open a todolist with one entry."), "pass to an `Agent` subagent. Open a TaskCreate task list with one entry.");
-});
-
-test("rewrite capitalizes Bugbot only at the start of a sentence", () => {
-  assert.equal(rewrite("a.md", "Bugbot flags it. Triage Bugbot skeptically."), "Review bot flags it. Triage review bot skeptically.");
-});
-
-test("rewrite substitutes CLAUDE_SKILL_DIR only in a SKILL.md", () => {
-  const text = "put this file's absolute path in every `poteto-agent` prompt";
-  assert.equal(rewrite("skills/poteto-mode/SKILL.md", text), "put `${CLAUDE_SKILL_DIR}/SKILL.md` in every `tomato-agent` prompt");
-  assert.equal(rewrite("skills/poteto-mode/worker.md", text), "put this file's absolute path in every `tomato-agent` prompt");
+test("renderMarkdown edits the parsed frontmatter and swaps only paths and names in the body", () => {
+  assert.equal(
+    renderMarkdown("agents/tomato-agent.md", "---\nname: poteto-agent\nmodel: claude-opus-5-5-xhigh-fast\n---\nCall `Task` as `generalPurpose` or `AskQuestion` on `claude-opus-5-5-xhigh-fast` and read ~/.cursor/plugins/ for pstack.\n"),
+    "---\nname: tomato-agent\nmodel: opus\neffort: xhigh\n---\nCall `Task` as `general-purpose` or `AskUserQuestion` on `opus xhigh` and read ~/.claude/plugins/ for tstack.\n",
+  );
+  assert.equal(renderMarkdown("skills/tomato-mode/SKILL.md", "---\nname: s\ndisable-model-invocation: true\n---\nBody.\n"), "---\nname: s\n---\nBody.\n");
+  assert.equal(renderMarkdown("skills/tdd/SKILL.md", "---\ndisable-model-invocation: true\n---\n"), "---\ndisable-model-invocation: true\n---\n");
 });
 
 test("rename leaves the author and upstream URLs alone", () => {
@@ -70,4 +61,17 @@ test("upstreamTerms parses regex literals without running the generator", () => 
   const terms = upstreamTerms(source);
   assert.deepEqual(terms.map((t) => t.key), ["`Task`", '`environment: "cloud"`']);
   assert.ok(terms[1].re.test('environment: "cloud"'));
+});
+
+test("applyPatches applies a Patch and reports one whose lines upstream changed", async () => {
+  const patch = "Why.\n\n--- a/s/SKILL.md\n+++ b/s/SKILL.md\n@@ -1,3 +1,2 @@\n # T\n-Drop me.\n Keep me.\n";
+  const tree = new Map([["s/SKILL.md", buf("# T\nDrop me.\nKeep me.\n")]]);
+  assert.deepEqual(await applyPatches(tree, [{ name: "drop.patch", text: patch }]), []);
+  assert.equal(tree.get("s/SKILL.md").toString(), "# T\nKeep me.\n");
+
+  const changed = new Map([["s/SKILL.md", buf("# T\nDrop me, reworded.\nKeep me.\n")]]);
+  const failed = await applyPatches(changed, [{ name: "drop.patch", text: patch }]);
+  assert.equal(failed.length, 1);
+  assert.match(failed[0], /^drop\.patch: /);
+  assert.equal(changed.get("s/SKILL.md").toString(), "# T\nDrop me, reworded.\nKeep me.\n");
 });

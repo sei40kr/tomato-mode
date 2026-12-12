@@ -23,7 +23,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | --- | --- |
 | `Task` tool: `generalPurpose`, `run_in_background`, `resume` | `Agent` tool: `general-purpose`, background by default; `SendMessage` to resume |
 | Model slugs that carry the effort level | `model` and `effort` |
-| Read-only subagent (`readonly: true`) | Bundled `tstack:reviewer` agent that cannot Edit or Write\* |
+| Read-only subagent (`readonly: true`) | Built-in `Explore` agent |
 | Todo list | Task tools (`TaskCreate`), which `/setup-tstack` turns on |
 | `AskQuestion` | `AskUserQuestion` |
 | Custom Mode | Output style `tstack:Tomato`, which runs each new task under `/tstack:tomato-mode` |
@@ -32,7 +32,6 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |
 | Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
-| A skill's own absolute path | `${CLAUDE_SKILL_DIR}` |
 | `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
 | Bugbot | Any review bot |
@@ -51,11 +50,11 @@ Besides that:
 ## Sync
 
 ```
-bun sync/sync.mjs [--ref <upstream ref>]   # import upstream into plugins/tstack
-bun test sync/                              # test the sync script
+bun sync/sync.mjs [--ref <branch, tag, or full SHA>]   # import upstream into plugins/tstack
+bun test sync/                                         # test the sync script
 ```
 
-The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: upstream's own Cursor term list (parsed from its harness generator) plus the terms in `sync/rules.mjs`, minus `ALLOWED`. It exits 1 when a Sync needs a Review PR: a merge conflict, a Residual term, or a change in the set of Imported skills.
+The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
 
 ## Not done yet
 
