@@ -15,6 +15,20 @@ Claude Code leaves auto-update off for third-party marketplaces. Turn it on in `
 
 To run every task under `/tstack:tomato-mode`, pick the `tstack:Tomato` output style in `/output-style`, or set `"outputStyle": "tstack:Tomato"` in your settings. Picking `Default` turns it off.
 
+Two more steps are yours:
+
+1. tstack's skills keep their plan in Claude Code's task list (`TaskCreate` and the other Task tools). Claude Code turns those tools on by default only for older models, such as Opus 4.7, so turn them on for every model in your settings (Claude Code v2.1.233 or later):
+
+   ```json
+   { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
+   ```
+
+2. `/tstack:setup-tstack` writes your model choices to `~/.claude/tstack-models.md`. Add this line to `~/.claude/CLAUDE.md` so every session loads them:
+
+   ```
+   @~/.claude/tstack-models.md
+   ```
+
 ## Differences from pstack
 
 pstack relies on Cursor features. tstack replaces each with the Claude Code feature that does the same job:
@@ -24,10 +38,10 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | `Task` tool: `generalPurpose`, `run_in_background`, `resume` | `Agent` tool: `general-purpose`, background by default; `SendMessage` to resume |
 | Model slugs that carry the effort level | `model` and `effort` |
 | Read-only subagent (`readonly: true`) | Built-in `Explore` agent |
-| Todo list | Task tools (`TaskCreate`), which `/setup-tstack` turns on |
+| Todo list | Task tools (`TaskCreate`), which you turn on (see Install) |
 | `AskQuestion` | `AskUserQuestion` |
 | Custom Mode | Output style `tstack:Tomato`, which runs each new task under `/tstack:tomato-mode` |
-| Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, imported from `~/.claude/CLAUDE.md` |
+| Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, which you import from `~/.claude/CLAUDE.md` (see Install) |
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |
