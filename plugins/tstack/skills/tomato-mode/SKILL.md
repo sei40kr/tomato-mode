@@ -3,6 +3,7 @@ name: tomato-mode
 description: "poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /tomato-mode, or requests to work in this style."
 icon: crown
 color: yellow
+allowed-tools: "Bash(${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh:*)"
 ---
 
 # Poteto mode
@@ -82,15 +83,19 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "tomato-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/tomato-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit model per role, agent-team teammates included. `/setup-tstack` writes `~/.claude/tstack-models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `tomato-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-tstack`.
+**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit model per role, agent-team teammates included. `/setup-tstack` writes `~/.claude/tstack-models.md`, whose per-role lines override each role's default, as the models below and in the routed skills (`arena`, `swarm`, `interrogate`) already show. A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `tomato-agent` defaults to Opus 5.5. Never read the rule file yourself. The models below already come from it, and with no file each role keeps its default. The rule's defaults version is !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "# defaults" "none"` and its budget is !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "# budget" "none"`. A budget of `none` means `/setup-tstack` has not run, so say nothing. A budget with a defaults version other than `3` means an older setup wrote the rule. Keep honoring its lines, and tell the user once per session to rerun `/setup-tstack`.
 
-- Code, prose, and judgment: `opus xhigh`.
-- Trivial mechanical edits: `opus high`.
-- Diverse review and design panels: one runner each on `fable high`, `opus high`, and `gemini-4-neon-xhigh`.
+- Feature and refactoring: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "feature, refactoring" "opus xhigh"`.
+- Bug fix: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "bug-fix" "opus xhigh"`.
+- Perf issue: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "perf-issue" "opus xhigh"`.
+- Hillclimb: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "hillclimb" "opus xhigh"`.
+- Prose and judgment: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "judgment and prose" "opus xhigh"`.
+- Trivial mechanical edits: !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "swarm workers" "opus high"`.
+- Diverse review and design panels: one runner each on !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "arena runners" "fable high, opus high, gemini-4-neon-xhigh"`.
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-tstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model, `opus high` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Agent tool rejects a model, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid model of the same family, then omit `model`. Say so.
+**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-tstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model, !`${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh "swarm workers" "opus high"`. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Agent tool rejects a model, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid model of the same family, then omit `model`. Say so.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
 

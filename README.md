@@ -23,11 +23,7 @@ Two more steps are yours:
    { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
    ```
 
-2. `/tstack:setup-tstack` writes your model choices to `~/.claude/tstack-models.md`. Add this line to `~/.claude/CLAUDE.md` so every session loads them:
-
-   ```
-   @~/.claude/tstack-models.md
-   ```
+2. Run `/tstack:setup-tstack`. It detects the models you can use, asks for a reasoning budget, and writes your choice for each role to `~/.claude/tstack-models.md`, which every skill that picks a model reads when it loads. Without it, each role keeps its default, and the defaults seat a Gemini model on the review panels that Claude Code's `Agent` tool cannot run.
 
 ## Differences from pstack
 
@@ -41,7 +37,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Todo list | Task tools (`TaskCreate`), which you turn on (see Install) |
 | `AskQuestion` | `AskUserQuestion` |
 | Custom Mode | Output style `tstack:Tomato`, which runs each new task under `/tstack:tomato-mode` |
-| Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, which you import from `~/.claude/CLAUDE.md` (see Install) |
+| Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, which each skill that picks a model injects with `` !`command` `` when it loads, falling back to the default per role |
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |

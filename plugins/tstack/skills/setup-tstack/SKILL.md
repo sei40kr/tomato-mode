@@ -1,11 +1,11 @@
 ---
 name: setup-tstack
-description: "Configure which models tstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-tstack, \"configure tstack models\", \"tstack budget\", or changing tstack's model choices."
+description: "Configure which models tstack uses per role and at what reasoning budget. Detects your available models and writes a rule that overrides the skill defaults. Use for /setup-tstack, \"configure tstack models\", \"tstack budget\", or changing tstack's model choices."
 ---
 
 # Setup tstack
 
-Write `~/.claude/tstack-models.md`, an always-applied rule that sets tstack's model per role.
+Write `~/.claude/tstack-models.md`, the rule that sets tstack's model per role. Each tstack skill that picks a model reads it when the skill loads, through `scripts/model.sh`.
 
 ## Steps
 
@@ -65,7 +65,7 @@ interrogate reviewers: fable high, opus high, gemini-4-neon-xhigh
 
 ### 6. Confirm
 
-Tell the user the rule was written and that it applies to new sessions. Re-running this skill updates it.
+Tell the user the rule was written and that it applies the next time a skill loads. Re-running this skill updates it.
 
 ### 7. Offer a verification skill (optional)
 
