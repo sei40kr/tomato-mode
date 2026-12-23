@@ -36,6 +36,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Read-only subagent (`readonly: true`) | Built-in `Explore` agent |
 | Todo list | Task tools (`TaskCreate`), which you turn on (see Install) |
 | `AskQuestion` | `AskUserQuestion` |
+| `disable-model-invocation: true` on a skill that another skill runs: the agent does not pick the skill itself, but still reads its file | No `disable-model-invocation`, which would stop Claude from starting the skill, and no `description`, which keeps the skill out of Claude's skill list. Claude starts it by its full name, such as `tstack:unslop` |
 | Custom Mode | Output style `tstack:Tomato`, which runs each new task under `/tstack:tomato-mode` |
 | Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, which each skill that picks a model injects with `` !`command` `` when it loads, falling back to the default per role |
 | The agent, told in `poteto-mode`, asks you once per session to rerun `/setup-pstack` when an older setup wrote the rule | A `SessionStart` hook that asks you to rerun `/tstack:setup-tstack` when an older setup wrote the rule |
@@ -54,7 +55,6 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 Besides that:
 
 - Names: `pstack` → `tstack`, `poteto-mode` → `tomato-mode`, `poteto-agent` → `tomato-agent`, `poteto-help` → `tomato-help`, `setup-pstack` → `setup-tstack`. Names for the author, such as "poteto's agent style", stay.
-- The skills that another skill tells Claude to run, such as `unslop` and every `principle-*`, carry neither `disable-model-invocation` nor `description`. Cursor's agent reads the file of a skill that carries `disable-model-invocation`, but Claude Code refuses to start it. Without a description, the skill stays out of Claude's skill list, so it costs no context, and Claude can still start it by its full name, such as `tstack:unslop`. You can still type `/tstack:unslop`.
 - Left out: pstack's README, its Claude Code adapter (`docs/harness/`), `automations/`, and `assets/`.
 - No version in `plugin.json`, so every commit here is an update.
 - [`plugins/tstack/NOTICE.md`](plugins/tstack/NOTICE.md) ships with the plugin and records where it came from and what changed.
