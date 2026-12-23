@@ -112,7 +112,7 @@ A long chat accumulates context from the last task. When you change subjects, sa
 
 ## Give parallel work its own machine
 
-If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a cloud agent (`isolation: "remote"`). Each one gets its own machine, so it can install dependencies and run your app without touching yours. `/tomato-mode` uses them for swarms, PR verifiers, and Autopilot owners when they can do the job, and tells you when it runs a worker locally instead. For other work, ask the chat to hand it to a cloud agent.
+If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web) session (`isolation: "remote"`). Each one gets its own machine, so it can install dependencies and run your app without touching yours. `/tomato-mode` uses them for swarms, PR verifiers, and Autopilot owners when they can do the job, and tells you when it runs a worker locally instead. For other work, ask the chat to run it in a Claude Code on the web session.
 
 When the work has to stay local, ask for a worktree up front:
 

@@ -2,7 +2,7 @@ Claude Code keeps a task list, spawns with the Agent tool, and has no run_in_bac
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
-Claude Code runs a cloud agent as an Agent subagent with `isolation: "remote"`. The Subagents section of poteto-mode says when to fall back to a local worktree. No parameter picks its starting branch.
+Claude Code on the web takes the place of Cursor's cloud agents. The Agent tool starts a session there with `isolation: "remote"`. The Subagents section of poteto-mode says when to fall back to a local worktree. No parameter picks its starting branch.
 
 --- a/skills/swarm/SKILL.md
 +++ b/skills/swarm/SKILL.md
