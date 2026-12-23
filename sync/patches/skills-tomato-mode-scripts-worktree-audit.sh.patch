@@ -1,0 +1,55 @@
+The bucket is `safe` only when session logs could be read. Claude Code keeps session logs in one folder per working folder, and nothing in the system prompt names it, so scripts/transcripts.sh in poteto-mode lists them.
+
+--- a/skills/tomato-mode/scripts/worktree-audit.sh
++++ b/skills/tomato-mode/scripts/worktree-audit.sh
+@@ -12,6 +12,7 @@
+ #   merge into; pass -b when they differ.
+ set -u
+ 
++scripts=$(cd "$(dirname "$0")" && pwd)
+ base=""
+ while [ $# -gt 0 ]; do
+ 	case "$1" in
+@@ -69,9 +70,18 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
+ fi
+ [ -s "$prs" ] || echo "[]" > "$prs"
+ 
+-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
+-slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
+-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
++# Session logs, plus the folders that hold their subagents' logs. Without them
++# nothing shows whether a worktree is in use, so none is called safe.
++transcripts=()
++if command -v rg >/dev/null 2>&1; then
++	while IFS= read -r log; do
++		transcripts+=("$log")
++		[ -d "${log%.jsonl}" ] && transcripts+=("${log%.jsonl}")
++	done < <("$scripts/transcripts.sh" "$main_wt")
++else
++	echo "error: rg not found" >&2
++fi
++[ "${#transcripts[@]}" -gt 0 ] || echo "warn: could not read session logs; no worktree is marked safe" >&2
+ now=$(date +%s)
+ 
+ echo "# base: $base"
+@@ -111,9 +121,9 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
+ 	# Most recent chat whose transcript operated in this worktree. Match path
+ 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
+ 	last="-"; last_ts=0
+-	if [ -d "$transcripts" ]; then
+-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
+-			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
++	if [ "${#transcripts[@]}" -gt 0 ]; then
++		f=$(rg -l -0 --no-ignore -e "${wt}/" -e "${wt}\"" "${transcripts[@]}" 2>/dev/null \
++			| xargs -0 stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+ 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
+ 			last=$(fmt_day "$last_ts" 2>/dev/null); fi
+ 	fi
+@@ -122,6 +132,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
+ 	case "$dirty" in wip:*) bucket=hold-wip ;; *)
+ 		case "$pr" in */open|*/draft) bucket=hold-open-pr ;; *)
+ 			if [ "$recent" = yes ]; then bucket=verify-recent-chat
++			elif [ "${#transcripts[@]}" -eq 0 ]; then bucket=review
+ 			elif [ "$merged" = YES ] || [ "$pr" != "-" ]; then bucket=safe
+ 			else bucket=review; fi ;;
+ 		esac ;;
