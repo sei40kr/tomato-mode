@@ -67,10 +67,6 @@ bun test sync/                                         # test the sync script
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
 
-## Limitations
-
-- Skills that read past chats, such as `/tstack:recall`, do not search Claude Code cloud sessions.
-
 ## Not done yet
 
 - The daily GitHub Actions Sync that opens Review PRs.
