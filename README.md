@@ -69,7 +69,7 @@ The script renders upstream at the new commit and at the Upstream pin (`sync/ups
 
 ## Limitations
 
-- Skills that read past chats (`/tstack:recall`, `/tstack:automate-me`, and Session pickup) search only the session logs on your machine, for the current repository and its worktrees. They do not find chats held in Claude Code cloud sessions. Give the agent the session's URL to have it read one.
+- Skills that read past chats, such as `/tstack:recall`, do not search Claude Code cloud sessions.
 
 ## Not done yet
 
