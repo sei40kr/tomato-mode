@@ -2,6 +2,7 @@
 name: automate-me
 description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via skill-creator + unslop, optionally pulling fresh evidence from recent transcripts."
 disable-model-invocation: true
+allowed-tools: "Bash(${CLAUDE_PLUGIN_ROOT}/skills/tomato-mode/scripts/transcripts.sh:*)"
 ---
 
 # Automate me
@@ -26,7 +27,9 @@ Update mode changes the rest of the flow:
 
 ### 1. Mine their history
 
-Locate the active workspace's transcripts before fanning out. `../tomato-mode/scripts/transcripts.sh` lists them for this repository and its worktrees. Use only those files. Don't glob across `~/.claude/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects.
+These are the transcripts of this repository and its worktrees, newest first. Use only those files. Don't glob across `~/.claude/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects.
+
+!`${CLAUDE_PLUGIN_ROOT}/skills/tomato-mode/scripts/transcripts.sh 2>&1 || true`
 
 Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Pick each subagent's reasoning level for the job, per the Subagents section of the **tomato-mode** skill. Each slice mining subagent reads the transcripts the parent lists for it, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
