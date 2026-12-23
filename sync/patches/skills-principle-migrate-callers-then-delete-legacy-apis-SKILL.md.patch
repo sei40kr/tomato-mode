@@ -1,0 +1,13 @@
+Claude starts this skill without seeing its description, so the body has to state what only the description said.
+
+--- a/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
++++ b/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
+@@ -6,6 +6,8 @@
+ 
+ # Migrate Callers Then Delete Legacy APIs
+ 
++When you introduce a new internal API while old callers still exist, migrate the callers and delete the old API in the same wave. Do not keep compatibility layers.
++
+ - Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
+ 
+ **When this applies:**

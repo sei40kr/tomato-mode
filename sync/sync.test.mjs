@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "bun:test";
-import { applyPatches, importedSkills, merge, rename, renderMarkdown, upstreamTerms } from "./sync.mjs";
+import { applyPatches, importedSkills, merge, rename, renderMarkdown, skillsClaudeRuns, upstreamTerms } from "./sync.mjs";
 
 const buf = (text) => Buffer.from(text);
 
@@ -13,7 +13,43 @@ test("renderMarkdown edits the parsed frontmatter and swaps only paths and names
     "---\nname: tomato-agent\nmodel: opus\neffort: xhigh\n---\nCall `Task` as `general-purpose` or `AskUserQuestion` on `opus xhigh` and read ~/.claude/plugins/ for tstack.\n",
   );
   assert.equal(renderMarkdown("skills/tomato-mode/SKILL.md", "---\nname: s\ndisable-model-invocation: true\n---\nBody.\n"), "---\nname: s\n---\nBody.\n");
-  assert.equal(renderMarkdown("skills/tdd/SKILL.md", "---\ndisable-model-invocation: true\n---\n"), "---\ndisable-model-invocation: true\n---\n");
+});
+
+test("renderMarkdown makes a skill Claude runs startable and keeps it out of Claude's skill list", () => {
+  const hidden = "---\nname: tdd\ndescription: d\ndisable-model-invocation: true\n---\nBody.\n";
+  assert.equal(renderMarkdown("skills/tdd/SKILL.md", hidden, new Set(["tdd"])), "---\nname: tdd\n---\nBody.\n");
+  assert.equal(renderMarkdown("skills/tdd/SKILL.md", hidden), hidden);
+  // Upstream lists this one for Claude to pick, so it keeps its description.
+  const listed = "---\nname: tdd\ndescription: d\n---\nBody.\n";
+  assert.equal(renderMarkdown("skills/tdd/SKILL.md", listed, new Set(["tdd"])), listed);
+});
+
+test("skillsClaudeRuns finds the skills that other skills run", () => {
+  const skill = (name, text = "") => [`skills/${name}/SKILL.md`, buf(text)];
+  const tree = new Map([
+    skill("mode", "Run the **bold** skill, `quoted`, `/slash`, and [linked](../linked/SKILL.md). See `self words` and why."),
+    ["skills/mode/playbooks/p.md", buf("Then `tstack:full`.")],
+    ["agents/a.md", buf("Use `by-agent`.")],
+    ["docs/guide/g.md", buf("Type `/for-user`.")],
+    skill("tomato-help", "Pick `/for-user`."),
+    skill("ketchup", "Use `/bro`'s voice."),
+    skill("self", "I am `/self`."),
+    ...["bold", "quoted", "slash", "linked", "full", "by-agent", "for-user", "bro", "why", "principle-p"].map((name) => skill(name)),
+  ]);
+  assert.deepEqual([...skillsClaudeRuns(tree)].sort(), ["bold", "by-agent", "full", "linked", "principle-p", "quoted", "slash"]);
+});
+
+test("every shipped skill that Claude runs is startable and unlisted", () => {
+  const dir = join(import.meta.dir, "..", "plugins", "tstack");
+  const tree = new Map(readdirSync(dir, { recursive: true }).filter((path) => path.endsWith(".md")).map((path) => [path, readFileSync(join(dir, path))]));
+  // Upstream has Claude pick these from its skill list. The Tomato output style loads tomato-mode.
+  const listed = ["control-cli", "control-ui", "deslop", "setup-tstack", "tomato-mode"];
+  const carried = [];
+  for (const name of skillsClaudeRuns(tree)) {
+    const fields = Bun.YAML.parse(tree.get(`skills/${name}/SKILL.md`).toString("utf8").split("\n---\n")[0].slice(4));
+    for (const field of ["disable-model-invocation", ...(listed.includes(name) ? [] : ["description"])]) if (field in fields) carried.push(`${name}: ${field}`);
+  }
+  assert.deepEqual(carried, []);
 });
 
 test("rename leaves the author and upstream URLs alone", () => {

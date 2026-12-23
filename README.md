@@ -54,6 +54,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 Besides that:
 
 - Names: `pstack` → `tstack`, `poteto-mode` → `tomato-mode`, `poteto-agent` → `tomato-agent`, `poteto-help` → `tomato-help`, `setup-pstack` → `setup-tstack`. Names for the author, such as "poteto's agent style", stay.
+- The skills that another skill tells Claude to run, such as `unslop` and every `principle-*`, carry neither `disable-model-invocation` nor `description`. Cursor's agent reads the file of a skill that carries `disable-model-invocation`, but Claude Code refuses to start it. Without a description, the skill stays out of Claude's skill list, so it costs no context, and Claude can still start it by its full name, such as `tstack:unslop`. You can still type `/tstack:unslop`.
 - Left out: pstack's README, its Claude Code adapter (`docs/harness/`), `automations/`, and `assets/`.
 - No version in `plugin.json`, so every commit here is an update.
 - [`plugins/tstack/NOTICE.md`](plugins/tstack/NOTICE.md) ships with the plugin and records where it came from and what changed.
@@ -63,9 +64,12 @@ Besides that:
 ```
 bun sync/sync.mjs [--ref <branch, tag, or full SHA>]   # import upstream into plugins/tstack
 bun test sync/                                         # test the sync script
+bun sync/check-skills.mjs                              # start the skills Claude runs in real sessions
 ```
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
+
+The script finds the skills that Claude runs in the text of the other skills, so a Sync covers new ones. `NOT_RUN` in `sync/sync.mjs` lists the references that do not run a skill. Claude Code's docs do not say how a plugin skill without a description behaves, so run `sync/check-skills.mjs` after a Claude Code update. It needs `claude` to be logged in, and it spends tokens on Haiku.
 
 ## Not done yet
 

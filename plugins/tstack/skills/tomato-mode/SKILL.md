@@ -10,12 +10,14 @@ allowed-tools: "Bash(${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh:
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf skill you started this session.
+
+When this file, a playbook, or another tstack skill tells you to run a tstack skill, start it with the Skill tool under its full name, such as `tstack:unslop` for **unslop**. Most of these skills are missing from your skill list, but they start by name. Do not search for a skill's file or read it instead.
 
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `tomato-agent`.
+- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Another agent starts without the operator's rules, and its skill list leaves out the skills that hold them, so they reach it no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `tomato-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -28,7 +30,7 @@ The remaining triggers live only here:
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Start the leaf skill of any principle you apply. Each entry names when it applies. Each leaf is the **tstack:principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 
 **Core**
 

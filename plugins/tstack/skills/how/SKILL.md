@@ -1,12 +1,10 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
-disable-model-invocation: true
 ---
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Explore the codebase to answer "how does X work?" questions, and questions about placement, ownership, and layering, such as "which package owns this?". For the motivation behind the code, use the **why** skill.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 

@@ -73,6 +73,36 @@ export function importedSkills(files) {
   return [...found].sort();
 }
 
+// References to a skill that do not tell Claude to run it, as [the skill whose text it is in, the skill it names].
+const NOT_RUN = [
+  // Borrows the voice of bro, not its task.
+  ["ketchup", "bro"],
+  // Tell the user which skill to run next.
+  ["create-formal-verification-skill", "maintain-formal-verification-skill"],
+  ["create-verification-skill", "maintain-verification-skill"],
+  ["recall", "automate-me"],
+];
+
+// The skills in `tree` that another skill or an agent tells Claude to run, so that Claude has to be able to start them.
+// A reference is a bold or backquoted name, or a link to the skill. It is read from the text, so a skill that upstream
+// starts to run is found on the next Sync.
+export function skillsClaudeRuns(tree) {
+  const names = [...tree.keys()].flatMap((path) => path.match(/^skills\/([^/]+)\/SKILL\.md$/)?.slice(1) ?? []);
+  // tomato-mode names the principles by title only.
+  const found = new Set(names.filter((name) => name.startsWith("principle-")));
+  for (const [path, bytes] of tree) {
+    const [, from] = path.match(/^skills\/([^/]+)\/.*\.md$/) ?? path.match(/^agents\/(.+)\.md$/) ?? [];
+    // tomato-help lists every skill for the user to pick from.
+    if (from === undefined || from === "tomato-help") continue;
+    const text = bytes.toString("utf8");
+    for (const name of names) {
+      if (name === from || NOT_RUN.some(([source, target]) => source === from && target === name)) continue;
+      if (text.includes(`**${name}**`) || text.includes(`/${name}/SKILL.md`) || new RegExp(`\`/?(?:[pt]stack:)?${name}\``).test(text)) found.add(name);
+    }
+  }
+  return found;
+}
+
 // Upstream names, swapped for tstack's in rendered paths, Markdown, and manifests. "poteto" alone names the author and stays.
 export function rename(text) {
   return text
@@ -88,8 +118,9 @@ export function rename(text) {
 }
 
 // A Markdown file as tstack ships it. The frontmatter is parsed, edited as fields, and written back; the body gets
-// Claude Code's paths and tstack's names. Any other change to the text is a Patch.
-export function renderMarkdown(path, text) {
+// Claude Code's paths and tstack's names. Any other change to the text is a Patch. `started` is the result of
+// skillsClaudeRuns.
+export function renderMarkdown(path, text, started = new Set()) {
   if (!text.startsWith("---\n")) return rename(swapPaths(swapIdentifiers(text)));
   const end = text.indexOf("\n---\n", 3);
   if (end === -1) throw new Error(`${path}: frontmatter has no closing ---`);
@@ -101,6 +132,13 @@ export function renderMarkdown(path, text) {
     const [, family, , , effort] = fields.model.split("-");
     fields.model = family;
     fields.effort = effort;
+  }
+  // Cursor's agent reads the file of a skill that carries disable-model-invocation, but Claude Code refuses to start it.
+  // Without a description too, the skill stays out of Claude's skill list, and Claude can still start it by name.
+  const [, skill] = path.match(/^skills\/([^/]+)\/SKILL\.md$/) ?? [];
+  if (path !== "skills/tomato-mode/SKILL.md" && started.has(skill) && fields["disable-model-invocation"] === true) {
+    delete fields["disable-model-invocation"];
+    delete fields.description;
   }
   // The Tomato output style loads tomato-mode through the Skill tool, which this field blocks.
   if (path === "skills/tomato-mode/SKILL.md") delete fields["disable-model-invocation"];
@@ -168,7 +206,8 @@ export function select(files, imported) {
 export async function render(files, imported, patches) {
   const tree = select(files, imported);
   const unapplied = await applyPatches(tree, patches);
-  for (const [path, bytes] of tree) if (path.endsWith(".md")) tree.set(path, Buffer.from(renderMarkdown(path, bytes.toString("utf8"))));
+  const started = skillsClaudeRuns(tree);
+  for (const [path, bytes] of tree) if (path.endsWith(".md")) tree.set(path, Buffer.from(renderMarkdown(path, bytes.toString("utf8"), started)));
   return { tree, unapplied };
 }
 
