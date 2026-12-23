@@ -2,6 +2,8 @@ Claude Code keeps a task list, spawns with the Agent tool, and has no run_in_bac
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
+Claude Code runs a cloud agent as an Agent subagent with `isolation: "remote"`. The Subagents section of poteto-mode says when to fall back to a local worktree. No parameter picks its starting branch.
+
 --- a/skills/swarm/SKILL.md
 +++ b/skills/swarm/SKILL.md
 @@ -2,13 +2,14 @@
@@ -20,7 +22,7 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  
  1. Frame
  2. Fan out
-@@ -19,12 +20,12 @@
+@@ -19,18 +20,18 @@ Open a todolist with one entry per phase before launching anything.
  
  1. State the done predicate and the artifact or report the swarm must return.
  2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
@@ -31,7 +33,15 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  ## Phase B: Fan out
  
 -Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
-+Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
++Spawn all N workers in one message with `subagent_type: generalPurpose`, `isolation: "remote"`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` for a worker that cannot run in the cloud. The Subagents section of the **poteto-mode** skill says which workers those are, what a cloud worker checks first, and what to do when one is blocked or goes silent.
  
- When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
+-When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
++Name the branch or commit each worker checks out before it starts.
+ 
+ Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
+ 
+-If a worker drops out, proceed with N-1 and note it.
++If a worker drops out, rerun its share locally per that section. If that fails too, proceed with N-1 and report the share as unverified.
+ 
+ ## Phase C: Aggregate
  

@@ -112,7 +112,7 @@ A long chat accumulates context from the last task. When you change subjects, sa
 
 ## Give parallel work its own machine
 
-If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a [cloud subagent](https://cursor.com/docs/subagents#cloud-subagents). Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Type `/in-cloud` before the task, or ask the parent chat to hand work to cloud subagents.
+If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a cloud agent (`isolation: "remote"`). Each one gets its own machine, so it can install dependencies and run your app without touching yours. `/tomato-mode` uses them for swarms, PR verifiers, and Autopilot owners when they can do the job, and tells you when it runs a worker locally instead. For other work, ask the chat to hand it to a cloud agent.
 
 When the work has to stay local, ask for a worktree up front:
 
