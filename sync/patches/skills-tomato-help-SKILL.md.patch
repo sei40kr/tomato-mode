@@ -1,4 +1,4 @@
-pstack's README is not imported. tstack installs from its own marketplace in Claude Code, bundles deslop, control-cli, and control-ui, and keeps a task list. The output style tstack:Tomato stands in for a Custom Mode, Claude Code on the web for cloud agents, and /loop for Cursor's babysit skill. Claude Code has no Auto model.
+pstack's README is not imported. tstack installs from its own marketplace in Claude Code, bundles deslop, control-cli, and control-ui, and keeps a task list. The output style tstack:Tomato stands in for a Custom Mode, Claude Code on the web for cloud agents, and /loop for Cursor's babysit skill.
 
 --- a/skills/tomato-help/SKILL.md
 +++ b/skills/tomato-help/SKILL.md
