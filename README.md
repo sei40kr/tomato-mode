@@ -48,6 +48,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
 | Bugbot | Any review bot |
 | The cursor-team-kit plugin | The cursor-team-kit skills pstack uses, bundled |
+| `watch-pr`, wherever the agent runs | `watch-pr` on your machine; PR notifications (`subscribe_pr_activity`) in a Claude Code cloud session |
 | Automations | None; those steps are skipped\* |
 
 \* Not done yet.
@@ -67,6 +68,11 @@ bun test sync/                                         # test the sync script
 ```
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
+
+## Limitations
+
+- In a Claude Code cloud session, watching a PR depends on the [Claude GitHub App](https://github.com/apps/claude) being installed on the repository. Without it, the Babysit playbook falls back to checking on an interval.
+- The bundled PR watcher, `watch-pr`, covers github.com only, not GitHub Enterprise Server.
 
 ## Not done yet
 
