@@ -1,10 +1,12 @@
 ---
 name: principle-model-the-domain
-description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
-disable-model-invocation: true
+metadata:
+  description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
 ---
 
 # Model the Domain
+
+Apply this to stateful logic, and to code that branches a lot or repeats a shape assumption across files.
 
 Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches.
 

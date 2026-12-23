@@ -1,8 +1,15 @@
-Claude Code's Agent tool has no readonly flag; its read-only agent is Explore.
+Claude Code's Agent tool has no readonly flag; its read-only agent is Explore. Claude starts this skill without seeing its description, so the body has to state what only the description said.
 
 --- a/skills/how/SKILL.md
 +++ b/skills/how/SKILL.md
-@@ -12,7 +12,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
+@@ -6,13 +6,13 @@
+ 
+ # How
+ 
+-Explore the codebase to answer "how does X work?" questions.
++Explore the codebase to answer "how does X work?" questions, and questions about placement, ownership, and layering, such as "which package owns this?". For the motivation behind the code, use the **why** skill.
+ 
+ If the scope is ambiguous, state your interpretation and explore. The user can redirect.
  
  ## 1. Explain
  

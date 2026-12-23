@@ -1,0 +1,11 @@
+Claude starts this skill without seeing its description, so the body has to state what only the description said.
+
+--- a/skills/principle-exhaust-the-design-space/SKILL.md
++++ b/skills/principle-exhaust-the-design-space/SKILL.md
+@@ -6,4 +6,6 @@
+ 
+ # Exhaust the Design Space
+ 
++When you face a novel UI interaction or an architectural decision with no precedent in the codebase, build 2-3 competing prototypes and compare them side by side before you commit.
++
+ It also applies to product design decisions where user experience depends on feel, not logic.

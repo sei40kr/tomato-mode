@@ -1,0 +1,13 @@
+Claude starts this skill without seeing its description, so the body has to state what only the description said.
+
+--- a/skills/principle-guard-the-context-window/SKILL.md
++++ b/skills/principle-guard-the-context-window/SKILL.md
+@@ -6,6 +6,8 @@
+ 
+ # Guard the Context Window
+ 
++When context fills up with large outputs, long files, repeated reads, or fan-out planning, route the bulk to subagents. Keep summaries in the main thread, not raw payloads.
++
+ **Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
+ 
+ **Pattern:**

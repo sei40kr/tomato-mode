@@ -1,10 +1,10 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
 paths:
   - "**/*.ts"
   - "**/*.tsx"
-disable-model-invocation: true
+metadata:
+  description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
 ---
 
 # TypeScript best practices

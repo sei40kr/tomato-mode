@@ -1,0 +1,13 @@
+Claude starts this skill without seeing its description, so the body has to state what only the description said.
+
+--- a/skills/principle-model-the-domain/SKILL.md
++++ b/skills/principle-model-the-domain/SKILL.md
+@@ -6,6 +6,8 @@
+ 
+ # Model the Domain
+ 
++Apply this to stateful logic, and to code that branches a lot or repeats a shape assumption across files.
++
+ Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches.
+ 
+ Reach for a state machine instead of scattered booleans or phase checks, a typed model instead of loose parameters, a map, registry, or discriminated union instead of branching spread across files, a reducer instead of ad hoc mutations, and an index, queue, or normalized collection where the access pattern calls for it.

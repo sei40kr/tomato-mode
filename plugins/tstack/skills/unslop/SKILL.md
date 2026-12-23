@@ -1,7 +1,7 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+metadata:
+  description: Cut AI tells from any writing.
 ---
 
 # Unslop
