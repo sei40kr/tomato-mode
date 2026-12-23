@@ -64,12 +64,11 @@ Besides that:
 ```
 bun sync/sync.mjs [--ref <branch, tag, or full SHA>]   # import upstream into plugins/tstack
 bun test sync/                                         # test the sync script
-bun sync/check-skills.mjs                              # start the skills Claude runs in real sessions
 ```
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
 
-The script finds the skills that Claude runs in the text of the other skills, so a Sync covers new ones. `NOT_RUN` in `sync/sync.mjs` lists the references that do not run a skill. Claude Code's docs do not say how a plugin skill without a description behaves, so run `sync/check-skills.mjs` after a Claude Code update. It needs `claude` to be logged in, and it spends tokens on Haiku.
+The script finds the skills that Claude runs in the text of the other skills, so a Sync covers new ones. `NOT_RUN` in `sync/sync.mjs` lists the references that do not run a skill.
 
 ## Not done yet
 
