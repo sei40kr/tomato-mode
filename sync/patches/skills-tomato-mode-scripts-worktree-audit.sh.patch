@@ -10,7 +10,7 @@ The bucket is `safe` only when session logs could be read. Claude Code keeps ses
  base=""
  while [ $# -gt 0 ]; do
  	case "$1" in
-@@ -69,9 +70,17 @@
+@@ -69,9 +70,17 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
  fi
  [ -s "$prs" ] || echo "[]" > "$prs"
  
@@ -31,7 +31,7 @@ The bucket is `safe` only when session logs could be read. Claude Code keeps ses
  now=$(date +%s)
  
  echo "# base: $base"
-@@ -111,9 +120,9 @@
+@@ -111,9 +120,9 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
  	# Most recent chat whose transcript operated in this worktree. Match path
  	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
  	last="-"; last_ts=0
@@ -44,7 +44,7 @@ The bucket is `safe` only when session logs could be read. Claude Code keeps ses
  		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
  			last=$(fmt_day "$last_ts" 2>/dev/null); fi
  	fi
-@@ -122,6 +131,7 @@
+@@ -122,6 +131,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
  	case "$dirty" in wip:*) bucket=hold-wip ;; *)
  		case "$pr" in */open|*/draft) bucket=hold-open-pr ;; *)
  			if [ "$recent" = yes ]; then bucket=verify-recent-chat

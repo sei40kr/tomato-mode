@@ -41,7 +41,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | The agent, told in `poteto-mode`, asks you once per session to rerun `/setup-pstack` when an older setup wrote the rule | A `SessionStart` hook that asks you to rerun `/tstack:setup-tstack` when an older setup wrote the rule |
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
-| Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script |
+| Agent transcripts | Session logs of the repository and its worktrees under `~/.claude/projects/`, found by a bundled script |
 | Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
 | `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
