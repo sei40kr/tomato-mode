@@ -71,7 +71,7 @@ The script renders upstream at the new commit and at the Upstream pin (`sync/ups
 
 ## Limitations
 
-- In a Claude Code cloud session, watching a PR depends on the [Claude GitHub App](https://github.com/apps/claude) being installed on the repository. Without it, the Babysit playbook falls back to checking on an interval.
+- In a cloud session, PR notifications need the [Claude GitHub App](https://github.com/apps/claude). Without it, Babysit polls.
 - The bundled PR watcher, `watch-pr`, covers github.com only, not GitHub Enterprise Server.
 
 ## Not done yet
