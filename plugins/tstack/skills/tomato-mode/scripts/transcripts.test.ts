@@ -8,8 +8,7 @@ const transcripts = join(import.meta.dir, "transcripts.sh");
 const audit = join(import.meta.dir, "worktree-audit.sh");
 const git = (cwd: string, ...args: string[]) => $`git -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false ${args}`.cwd(cwd).quiet();
 
-// A repository in app/ with a merged, clean worktree in app-wt/.
-async function fixture() {
+async function repoWithMergedWorktree() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "tstack-transcripts-")));
   const [repo, worktree, home] = [join(root, "app"), join(root, "app-wt"), join(root, "my home")];
   mkdirSync(repo);
@@ -31,7 +30,7 @@ async function fixture() {
 }
 
 test("lists sessions of the repository, its folders, and its worktrees, newest first", async () => {
-  const { repo, worktree, log, list } = await fixture();
+  const { repo, worktree, log, list } = await repoWithMergedWorktree();
   const old = log("old.jsonl", repo, 3);
   const recent = log("recent.jsonl", worktree, 1);
   const middle = log("middle.jsonl", join(repo, "src"), 2);
@@ -39,27 +38,27 @@ test("lists sessions of the repository, its folders, and its worktrees, newest f
 });
 
 test("leaves out another project whose folder name is the same", async () => {
-  const { root, repo, log, list } = await fixture();
+  const { root, repo, log, list } = await repoWithMergedWorktree();
   const inside = log("inside.jsonl", join(repo, "src"), 1);
   log("sibling.jsonl", join(root, "app-src"), 1);
   expect((await list()).stdout.toString().trim()).toBe(inside);
 });
 
 test("exits 1 when the repository has no sessions", async () => {
-  const { root, log, list } = await fixture();
+  const { root, log, list } = await repoWithMergedWorktree();
   log("other.jsonl", join(root, "other"), 1);
   expect((await list()).exitCode).toBe(1);
 });
 
 test("a merged worktree is safe only when session logs could be read", async () => {
-  const { repo, log, bucket } = await fixture();
+  const { repo, log, bucket } = await repoWithMergedWorktree();
   expect(await bucket()).toBe("review");
   log("main.jsonl", repo, 1);
   expect(await bucket()).toBe("safe");
 });
 
 test("a worktree that a recent subagent worked in is not safe", async () => {
-  const { repo, worktree, log, bucket } = await fixture();
+  const { repo, worktree, log, bucket } = await repoWithMergedWorktree();
   const session = log("main.jsonl", repo, 1);
   const subagent = join(session.replace(/\.jsonl$/, ""), "subagents", "agent-1.jsonl");
   mkdirSync(dirname(subagent), { recursive: true });

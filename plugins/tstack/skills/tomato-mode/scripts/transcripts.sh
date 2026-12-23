@@ -3,7 +3,7 @@
 # A session's subagent logs are in the folder of the same name without .jsonl, under subagents/.
 #
 # Usage: transcripts.sh [path]
-#   path defaults to the current folder; outside git, only that folder's sessions count.
+#   path defaults to the current folder; outside git, only sessions started in or under that folder count.
 #
 # Exits 1 when there are none. Not found: cloud sessions, and sessions in a worktree that is gone,
 # unless it was inside the repository (such as .claude/worktrees/).

@@ -70,18 +70,17 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Session logs, plus the folders that hold their subagents' logs. Without them
-# nothing shows whether a worktree is in use, so none is called safe.
-transcripts=()
+session_logs=()
 if command -v rg >/dev/null 2>&1; then
 	while IFS= read -r log; do
-		transcripts+=("$log")
-		[ -d "${log%.jsonl}" ] && transcripts+=("${log%.jsonl}")
+		session_logs+=("$log")
+		[ -d "${log%.jsonl}" ] && session_logs+=("${log%.jsonl}")
 	done < <("$scripts/transcripts.sh" "$main_wt")
 else
 	echo "error: rg not found" >&2
 fi
-[ "${#transcripts[@]}" -gt 0 ] || echo "warn: could not read session logs; no worktree is marked safe" >&2
+usage_known=yes
+[ "${#session_logs[@]}" -gt 0 ] || { usage_known=no; echo "warn: could not read session logs; no worktree is marked safe" >&2; }
 now=$(date +%s)
 
 echo "# base: $base"
@@ -121,8 +120,8 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# Most recent chat whose transcript operated in this worktree. Match path
 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
 	last="-"; last_ts=0
-	if [ "${#transcripts[@]}" -gt 0 ]; then
-		f=$(rg -l -0 --no-ignore -e "${wt}/" -e "${wt}\"" "${transcripts[@]}" 2>/dev/null \
+	if [ "$usage_known" = yes ]; then
+		f=$(rg -l -0 --no-ignore -e "${wt}/" -e "${wt}\"" "${session_logs[@]}" 2>/dev/null \
 			| xargs -0 stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi
@@ -132,7 +131,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	case "$dirty" in wip:*) bucket=hold-wip ;; *)
 		case "$pr" in */open|*/draft) bucket=hold-open-pr ;; *)
 			if [ "$recent" = yes ]; then bucket=verify-recent-chat
-			elif [ "${#transcripts[@]}" -eq 0 ]; then bucket=review
+			elif [ "$usage_known" = no ]; then bucket=review
 			elif [ "$merged" = YES ] || [ "$pr" != "-" ]; then bucket=safe
 			else bucket=review; fi ;;
 		esac ;;
