@@ -17,7 +17,7 @@ test("renderMarkdown edits the parsed frontmatter and swaps only paths and names
 
 test("renderMarkdown makes a skill Claude runs startable and keeps it out of Claude's skill list", () => {
   const hidden = "---\nname: tdd\ndescription: d\ndisable-model-invocation: true\n---\nBody.\n";
-  assert.equal(renderMarkdown("skills/tdd/SKILL.md", hidden, new Set(["tdd"])), "---\nname: tdd\n---\nBody.\n");
+  assert.equal(renderMarkdown("skills/tdd/SKILL.md", hidden, new Set(["tdd"])), "---\nname: tdd\nmetadata:\n  description: d\n---\nBody.\n");
   assert.equal(renderMarkdown("skills/tdd/SKILL.md", hidden), hidden);
   // Upstream lists this one for Claude to pick, so it keeps its description.
   const listed = "---\nname: tdd\ndescription: d\n---\nBody.\n";

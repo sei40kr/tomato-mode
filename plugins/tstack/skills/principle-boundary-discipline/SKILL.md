@@ -1,5 +1,7 @@
 ---
 name: principle-boundary-discipline
+metadata:
+  description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 ---
 
 # Boundary Discipline

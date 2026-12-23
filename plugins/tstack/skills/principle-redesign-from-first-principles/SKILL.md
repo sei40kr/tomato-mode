@@ -1,5 +1,7 @@
 ---
 name: principle-redesign-from-first-principles
+metadata:
+  description: Apply when integrating a new requirement into an existing design.
 ---
 
 # Redesign From First Principles

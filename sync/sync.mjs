@@ -138,6 +138,8 @@ export function renderMarkdown(path, text, started = new Set()) {
   const [, skill] = path.match(/^skills\/([^/]+)\/SKILL\.md$/) ?? [];
   if (path !== "skills/tomato-mode/SKILL.md" && started.has(skill) && fields["disable-model-invocation"] === true) {
     delete fields["disable-model-invocation"];
+    // Kept where Claude Code does not read it, so that a Sync still shows when upstream changes it.
+    fields.metadata = { ...fields.metadata, description: fields.description };
     delete fields.description;
   }
   // The Tomato output style loads tomato-mode through the Skill tool, which this field blocks.

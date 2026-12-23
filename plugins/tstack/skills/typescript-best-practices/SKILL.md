@@ -3,6 +3,8 @@ name: typescript-best-practices
 paths:
   - "**/*.ts"
   - "**/*.tsx"
+metadata:
+  description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
 ---
 
 # TypeScript best practices

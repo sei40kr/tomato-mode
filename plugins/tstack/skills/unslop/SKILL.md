@@ -1,5 +1,7 @@
 ---
 name: unslop
+metadata:
+  description: Cut AI tells from any writing.
 ---
 
 # Unslop

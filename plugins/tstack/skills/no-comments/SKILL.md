@@ -1,5 +1,7 @@
 ---
 name: no-comments
+metadata:
+  description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
 ---
 
 # No comments
