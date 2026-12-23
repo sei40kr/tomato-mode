@@ -41,7 +41,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | The agent, told in `poteto-mode`, asks you once per session to rerun `/setup-pstack` when an older setup wrote the rule | A `SessionStart` hook that asks you to rerun `/tstack:setup-tstack` when an older setup wrote the rule |
 | Cloud agents | `isolation: "remote"` subagents, falling back to worktrees\* |
 | Project workers | Agent subagents or agent-team teammates |
-| Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |
+| Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script |
 | Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
 | `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
@@ -66,6 +66,10 @@ bun test sync/                                         # test the sync script
 ```
 
 The script renders upstream at the new commit and at the Upstream pin (`sync/upstream.json`), applies the Patches in `sync/patches/` to upstream's text, then renames and Substitutions, and merges the two renderings into `plugins/tstack` three ways, file by file. The pin is rendered by the `sync/` code of the commit that last changed the pin, so a new or changed rule reaches files upstream has not touched. This needs the full git history. It then reports Residual terms: the Cursor terms in upstream's own list, parsed from its harness generator, except on the lines `residualTerms` in `sync/sync.mjs` allows. It exits 2 when a Sync needs a Review PR: a merge conflict, a Patch that no longer applies, a Residual term, or a change in the set of Imported skills.
+
+## Limitations
+
+- Skills that read past chats (`/tstack:recall`, `/tstack:automate-me`, and Session pickup) search only the session logs on your machine, for the current repository and its worktrees. They do not find chats held in Claude Code cloud sessions. Give the agent the session's URL to have it read one.
 
 ## Not done yet
 

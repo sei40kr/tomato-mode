@@ -37,7 +37,7 @@ A mechanical one-to-one replacement of a path, a name, or an identifier, applied
 _Avoid_: translation, mapping
 
 **Patch**:
-A change to the wording of an **Upstream** sentence, kept as a diff against the **Upstream** text and applied before **Substitution** on every **Sync**. When **Upstream** changes the lines it touches, it stops applying and the **Sync** becomes a **Review PR**, so the change is never lost silently.
+A change to the wording of an **Upstream** sentence or to an **Upstream** script, kept as a diff against the **Upstream** text and applied before **Substitution** on every **Sync**. When **Upstream** changes the lines it touches, it stops applying and the **Sync** becomes a **Review PR**, so the change is never lost silently.
 _Avoid_: hand edit, local edit
 
 **Residual term**:
