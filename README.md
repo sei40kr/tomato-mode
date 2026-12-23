@@ -42,7 +42,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Cloud agents | `isolation: "remote"` subagents, or local worktrees for work the cloud cannot do |
 | Decision trail in the root agent's store (Autopilot-full) | Comments on each PR |
 | Project workers | Agent subagents or agent-team teammates |
-| Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script |
+| Agent transcripts | Session logs under `~/.claude/projects/`, found by a bundled script\* |
 | Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
 | `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
@@ -71,7 +71,6 @@ The script renders upstream at the new commit and at the Upstream pin (`sync/ups
 
 ## Limitations
 
-- Skills that read past chats (`/tstack:recall`, `/tstack:automate-me`, and Session pickup) search only the session logs on your machine, for the current repository and its worktrees. They do not find chats held in Claude Code cloud sessions. Give the agent the session's URL to have it read one.
 - In a Claude Code cloud session, watching a PR depends on the [Claude GitHub App](https://github.com/apps/claude) being installed on the repository. Without it, the Babysit playbook falls back to checking on an interval.
 - The bundled PR watcher, `watch-pr`, covers github.com only, not GitHub Enterprise Server.
 
