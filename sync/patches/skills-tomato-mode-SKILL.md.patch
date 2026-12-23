@@ -1,4 +1,4 @@
-Claude Code spawns with the Agent tool, has agent-team teammates where Cursor has Project workers, has no -fast variant or readonly flag, and tstack bundles deslop, control-cli, and control-ui. Claude Code prints a skill's folder before the skill, so the sentence about its own path is gone.
+Claude Code spawns with the Agent tool, keeps a task list, has agent-team teammates where Cursor has Project workers, has no -fast variant or readonly flag, and tstack bundles deslop, control-cli, and control-ui. Claude Code prints a skill's folder before the skill, so the sentence about its own path is gone.
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
@@ -59,3 +59,11 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  
  You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
  
+@@ -105,6 +108,6 @@
+ 
+ ## Playbooks
+ 
+-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
++Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the task list first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+ 
+ Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

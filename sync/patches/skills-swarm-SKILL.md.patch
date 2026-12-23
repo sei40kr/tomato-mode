@@ -1,10 +1,10 @@
-Claude Code spawns with the Agent tool.
+Claude Code keeps a task list and spawns with the Agent tool.
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
 --- a/skills/swarm/SKILL.md
 +++ b/skills/swarm/SKILL.md
-@@ -2,6 +2,7 @@
+@@ -2,13 +2,14 @@
  name: swarm
  description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
  disable-model-invocation: true
@@ -12,6 +12,14 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  ---
  
  # Swarm
+ 
+ ## Start
+ 
+-Open a todolist with one entry per phase before launching anything.
++Open a task list with one entry per phase before launching anything.
+ 
+ 1. Frame
+ 2. Fan out
 @@ -19,7 +20,7 @@
  
  1. State the done predicate and the artifact or report the swarm must return.
