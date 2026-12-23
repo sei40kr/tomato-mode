@@ -13,7 +13,7 @@ Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
 
 Your context lives in two records. Your own chat history holds what you did and decided. The shared record holds everything that happened around the same code under other names: the symptoms users keep reporting, the fixes that shipped and got reverted, the errors still firing in prod. That second record lives in source control, the issue tracker, chat and issue channels, long-form docs, and error tracking. A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.
 
-The transcripts of this repository and its worktrees are listed below, newest first, as `<uuid>.jsonl` files. Every line is one JSON record. A chat's subagent transcripts are in the folder next to it named `<uuid>`. Chats held in cloud sessions are not on this machine, so say that the brief leaves them out, and read one only when the user gives its URL.
+These are the transcripts of this repository and its worktrees, newest first. Cloud sessions are not listed. Read one only when the user gives its URL.
 
 !`${CLAUDE_PLUGIN_ROOT}/skills/tomato-mode/scripts/transcripts.sh 2>&1 || true`
 
