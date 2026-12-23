@@ -83,7 +83,7 @@ Start the leaf skill of any principle you apply. Each entry names when it applie
 
 ## Subagents
 
-**Use `subagent_type: "tomato-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/tomato-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Use `subagent_type: "tstack:tomato-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/tomato-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
 **Defaults for every `Agent` call.** `run_in_background: true`, file pointers not inlined context, and an explicit model per role, agent-team teammates included. `/setup-tstack` writes `~/.claude/tstack-models.md`, whose per-role lines override each role's default, as the models below and in the routed skills (`arena`, `swarm`, `interrogate`) already show. A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `tomato-agent` defaults to Opus 5.5. Never read the rule file yourself. The models below already come from it, and with no file each role keeps its default.
 
