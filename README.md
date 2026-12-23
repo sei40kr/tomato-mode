@@ -31,7 +31,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 
 | pstack relies on (Cursor) | tstack uses (Claude Code) |
 | --- | --- |
-| `Task` tool: `generalPurpose`, `run_in_background`, `resume` | `Agent` tool: `general-purpose`, background by default; `SendMessage` to resume |
+| `Task` tool: `generalPurpose`, `run_in_background`, `resume` | `Agent` tool: `general-purpose`, `run_in_background`; `SendMessage` to resume |
 | Model slugs that carry the effort level | `model` and `effort` |
 | Read-only subagent (`readonly: true`) | Built-in `Explore` agent |
 | Todo list | Task tools (`TaskCreate`), which you turn on (see Install) |

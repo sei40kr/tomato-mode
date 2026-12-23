@@ -1,4 +1,4 @@
-Claude Code keeps a task list, spawns with the Agent tool, and has no run_in_background flag to set.
+Claude Code keeps a task list and spawns with the Agent tool.
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
@@ -20,7 +20,7 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  
  1. Frame
  2. Fan out
-@@ -19,12 +20,12 @@
+@@ -19,7 +20,7 @@
  
  1. State the done predicate and the artifact or report the swarm must return.
  2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
@@ -29,9 +29,3 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
  
  ## Phase B: Fan out
- 
--Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
-+Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
- 
- When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
- 
