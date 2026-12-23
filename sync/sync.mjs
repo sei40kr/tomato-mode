@@ -289,8 +289,9 @@ export function upstreamTerms(source) {
   const entry = /\{\s*key:\s*"((?:[^"\\]|\\.)*)",\s*re:\s*\/((?:[^/\\\n]|\\.)+)\/([a-z]*)\s*\}/g;
   const terms = [...source.matchAll(entry)].map(([, key, pattern, flags]) => ({ key: JSON.parse(`"${key}"`), re: new RegExp(pattern, flags.replace("g", "")) }));
   if (terms.length === 0) throw new Error(`found no TERMS in ${GENERATOR}; its format changed`);
-  // poteto-agent is renamed to tomato-agent; inherit-parent is a tstack-models.md value too; comment-sicko is the agent's name.
-  return terms.filter(({ key }) => !["poteto-agent", "inherit-parent", "comment-sicko"].includes(key));
+  // poteto-agent is renamed to tomato-agent; inherit-parent is a tstack-models.md value too; comment-sicko is the agent's name;
+  // Claude Code's Agent tool takes run_in_background too.
+  return terms.filter(({ key }) => !["poteto-agent", "inherit-parent", "comment-sicko", "`run_in_background: true`"].includes(key));
 }
 
 export function residualTerms(dir, paths, terms) {

@@ -1,4 +1,4 @@
-Claude Code keeps a task list, spawns with the Agent tool, has no run_in_background flag to set, and has no readonly flag: its read-only agent is Explore.
+Claude Code keeps a task list, spawns with the Agent tool, and has no readonly flag: its read-only agent is Explore.
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
@@ -18,7 +18,7 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  
  ## Phase A: Frame
  
-@@ -14,18 +15,18 @@
+@@ -14,7 +15,7 @@
  
  1. State the artifact each candidate is producing.
  2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
@@ -27,11 +27,7 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
  
  ## Phase B: Fan out
- 
--Spawn all N subagents in one message with `run_in_background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
-+Spawn all N subagents in one message, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
- 
- If a candidate produces no output, proceed with N-1 and note the dropout.
+@@ -25,7 +26,7 @@
  
  ## Phase C: Cross-judge
  
