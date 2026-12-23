@@ -2,8 +2,6 @@ Claude Code spawns with the Agent tool, names a model and its effort, such as `o
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
-Claude Code has no Auto model, and no API or CLI that lists the models a user is entitled to.
-
 --- a/skills/setup-tstack/SKILL.md
 +++ b/skills/setup-tstack/SKILL.md
 @@ -1,17 +1,17 @@
