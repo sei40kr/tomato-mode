@@ -9,7 +9,7 @@ allowed-tools: "Bash(${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh:
 
 ## Start
 
-Open a task list with one entry per phase before launching anything.
+Open a todolist with one entry per phase before launching anything.
 
 1. Frame
 2. Fan out

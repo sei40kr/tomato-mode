@@ -1,10 +1,10 @@
-Claude Code keeps a task list, spawns with the Agent tool, and has no readonly flag: its read-only agent is Explore.
+Claude Code spawns with the Agent tool and has no readonly flag: its read-only agent is Explore.
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
 --- a/skills/arena/SKILL.md
 +++ b/skills/arena/SKILL.md
-@@ -2,11 +2,12 @@
+@@ -2,6 +2,7 @@
  name: arena
  description: "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape."
  disable-model-invocation: true
@@ -12,12 +12,6 @@ Each skill that picks a model resolves it inline with `!` and scripts/model.sh i
  ---
  
  # Arena
- 
--Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
-+Open a task list with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
- 
- ## Phase A: Frame
- 
 @@ -14,7 +15,7 @@
  
  1. State the artifact each candidate is producing.
