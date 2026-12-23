@@ -49,7 +49,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Bugbot | Any review bot |
 | The cursor-team-kit plugin | The cursor-team-kit skills pstack uses, bundled |
 | `watch-pr`, wherever the agent runs | `watch-pr` on your machine; PR notifications (`subscribe_pr_activity`) in a Claude Code cloud session |
-| Automations | None; those steps are skipped\* |
+| Automations | None; the guide leaves out the benny automation pack, whose port is [issue 2](https://github.com/sei40kr/tomato-mode/issues/2)\* |
 
 \* Not done yet.
 
