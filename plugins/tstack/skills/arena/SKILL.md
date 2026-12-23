@@ -7,7 +7,7 @@ allowed-tools: "Bash(${CLAUDE_PLUGIN_ROOT}/skills/setup-tstack/scripts/model.sh:
 
 # Arena
 
-Open a task list with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
+Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
 
 ## Phase A: Frame
 
