@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Answer the user's question about tstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a tstack run spends real tokens, so let them send the prompt.
 
-A message that asks for work, such as "use tstack to fix this bug", is not a help question. Read [`tomato-mode`](../tomato-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.
+A message that asks for work, such as "use tstack to fix this bug", is not a help question. Read [`tomato-mode`](../tomato-mode/SKILL.md), do the work under it, and mention once that the output style `tstack:Tomato` keeps it on.
 
-This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/cursor/plugins/blob/main/pstack/` followed by its path.
+This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/sei40kr/tomato-mode/blob/main/plugins/tstack/` followed by its path.
 
 ## Find out what they need
 
@@ -35,17 +35,17 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install with `/add-plugin tstack` in chat, or from Customize in the sidebar.
+1. Install with `/plugin marketplace add sei40kr/tomato-mode`, then `/plugin install tstack@tomato-mode`.
 2. Run [`/setup-tstack`](../setup-tstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/tomato-mode`, a goal, and a check that can pass or fail.
 
 Installing changes nothing until the user invokes a skill. Only `/setup-tstack` loads from the user's words. [Guide page 1](../../docs/guide/01-setup.md) has the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. tstack spends extra tokens on subagents and review panels. Rerun `/setup-tstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/tomato-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. tstack spends extra tokens on subagents and review panels. Rerun `/setup-tstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/tomato-mode` for work that needs rigor.
 
-tstack is built for Claude Code. Install it with `/plugin marketplace add sei40kr/tomato-mode`, then `/plugin install tstack@tomato-mode`. Each command takes a `tstack:` prefix, such as `/tstack:tomato-mode`. A step that needs a feature only Cursor has is skipped with a one-line note.
+tstack is built for Claude Code. Each command takes a `tstack:` prefix, such as `/tstack:tomato-mode`. A step that needs a feature only Cursor has is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/tomato-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
+Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/tomato-mode`, `/how`, and `/teach`, spawn Claude Code subagents, some with per-role models, and output styles and `/loop` are Claude Code features, so those parts may not work there.
 
 ## Start a task with `/tomato-mode`
 
@@ -53,11 +53,11 @@ Other tools can read the skills, because they use the Agent Skills format. But m
 
 Whether `/tomato-mode` stays on depends on how the user starts it:
 
-- Enter on `/tomato-mode` attaches the skill to one message. It fades as the chat moves on.
-- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
-- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/tomato-mode`.
+- Typing `/tomato-mode` loads the skill into the chat once. It fades as the chat moves on.
+- `/output-style tstack:Tomato` picks the output style `tstack:Tomato`, which has Claude load the skill before it works on a task. It stays on in this project, new chats included, until the user runs `/output-style default`, and it stays out of casual turns.
+- To keep it on in every project, or where `/output-style` isn't available, set `"outputStyle": "tstack:Tomato"` in `~/.claude/settings.json`. Otherwise, start each new task with `/tomato-mode`.
 
-Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/tomato-mode` already uses `tomato-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "tomato-agent"`.
+Link Claude Code's docs on [skills](https://code.claude.com/docs/en/skills) and [output styles](https://code.claude.com/docs/en/output-styles) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/tomato-mode` already uses `tomato-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "tomato-agent"`.
 
 ## Pick a skill
 
@@ -129,9 +129,9 @@ Playbooks are step lists inside `/tomato-mode`, not skills, so they have no slas
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-Without `/tomato-mode`, a phrase such as "babysit this pr" can start Cursor's own skill for the same job instead. The Playbooks section of [`tomato-mode`](../tomato-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+Without `/tomato-mode`, a phrase such as "babysit this pr" can start Claude Code's `/loop` skill instead. The Playbooks section of [`tomato-mode`](../tomato-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
-tstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/tomato-mode` for a plan runs the [Multi-phase plan playbook](../tomato-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
+tstack has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/tomato-mode` for a plan runs the [Multi-phase plan playbook](../tomato-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
 Principles are one-rule skills that `/tomato-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.
 
@@ -139,12 +139,12 @@ Principles are one-rule skills that `/tomato-mode` reads and cites in its replie
 
 | Symptom | Fix |
 |---|---|
-| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/tomato-mode`. |
+| The mode stopped applying after a few turns | It was started by typing `/tomato-mode`. Pick the output style with `/output-style tstack:Tomato`, or start each task with `/tomato-mode`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The rule from `/setup-tstack` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Only `/setup-tstack` loads from the user's words. The others load when the user types them or when `/tomato-mode` runs them, and it doesn't run every skill. |
-| Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents, which each get their own machine. |
+| Parallel agents overwrote each other | Give each agent its own worktree, or run them in Claude Code on the web, where each session gets its own machine. |
 | An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
 
