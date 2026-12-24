@@ -22,7 +22,7 @@ The bucket is `safe` only when session logs could be read. Claude Code keeps ses
 +	while IFS= read -r log; do
 +		session_logs+=("$log")
 +		[ -d "${log%.jsonl}" ] && session_logs+=("${log%.jsonl}")
-+	done < <("$scripts/transcripts.sh" "$main_wt")
++	done < <("$scripts/transcripts.sh" repo "$main_wt")
 +else
 +	echo "error: rg not found" >&2
 +fi
