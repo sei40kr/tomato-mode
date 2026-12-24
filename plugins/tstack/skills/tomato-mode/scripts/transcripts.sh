@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Prints the paths of this machine's Claude Code session logs, one per line.
 #
-# Usage: transcripts.sh session [agent-id]
+# Usage: transcripts.sh session
+#        transcripts.sh subagent <agent-id>
 #        transcripts.sh repo [path]
 #
-#   session  the current session's log, or the log of one of its subagents
-#   repo     the logs of every session in a repository and its worktrees, newest first
-#            path defaults to the current folder; outside git, only sessions started in or under that folder count.
-#            A session's subagent logs are in the folder of the same name without .jsonl, under subagents/.
+#   session   the current session's log
+#   subagent  the log of one of the current session's subagents
+#   repo      the logs of every session in a repository and its worktrees, newest first
+#             path defaults to the current folder; outside git, only sessions started in or under that folder count.
+#             A session's subagent logs are in the folder of the same name without .jsonl, under subagents/.
 #
 # Exits 1 when there are none. Not found by repo: cloud sessions, and sessions in a worktree that is gone,
 # unless it was inside the repository (such as .claude/worktrees/).
@@ -15,8 +17,8 @@ set -uo pipefail
 
 projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 
-session_log() {
-	local name="${CLAUDE_CODE_SESSION_ID:?}${1:+/subagents/agent-$1}.jsonl" log
+find_log() {
+	local name=$1 log
 	for log in "$projects"/*/"$name"; do
 		[ -f "$log" ] && { printf '%s\n' "$log"; return; }
 	done
@@ -41,9 +43,14 @@ repo_logs() {
 	ls -t -- "${logs[@]}"
 }
 
-[ $# -le 2 ] || set --
-case "${1:-}" in
-session) session_log "${2:-}" ;;
-repo) repo_logs "${2:-}" ;;
-*) echo "usage: transcripts.sh session [agent-id] | repo [path]" >&2; exit 2 ;;
+usage() {
+	echo "usage: transcripts.sh session | subagent <agent-id> | repo [path]" >&2
+	exit 2
+}
+
+case "${1:-} $#" in
+"session 1") find_log "${CLAUDE_CODE_SESSION_ID:?}.jsonl" ;;
+"subagent 2") [ -n "$2" ] || usage; find_log "${CLAUDE_CODE_SESSION_ID:?}/subagents/agent-$2.jsonl" ;;
+"repo 1" | "repo 2") repo_logs "${2:-}" ;;
+*) usage ;;
 esac

@@ -45,9 +45,9 @@ test("session prints this session's log, not another session's", async () => {
   expect((await run("session")).stdout.toString()).toBe(`${paths[0]}\n`);
 });
 
-test("session prints the log of the subagent it is given", async () => {
+test("subagent prints the log of the subagent it is given", async () => {
   const { paths, run } = configWithLogs("-app/current/subagents/agent-a1.jsonl", "-app/current/subagents/agent-a2.jsonl", "-app/current.jsonl");
-  expect((await run("session", "a1")).stdout.toString()).toBe(`${paths[0]}\n`);
+  expect((await run("subagent", "a1")).stdout.toString()).toBe(`${paths[0]}\n`);
 });
 
 test("session exits 1 when there is no log", async () => {
@@ -56,7 +56,13 @@ test("session exits 1 when there is no log", async () => {
   expect([exitCode, stdout.toString()]).toEqual([1, ""]);
 });
 
-test.each([[[]], [["a1"]], [["session", "a1", "a2"]]])("exits 2 and lists nothing for the arguments %j", async (args: string[]) => {
+test("subagent exits 1 for another session's subagent", async () => {
+  const { run } = configWithLogs("-app/current.jsonl", "-app/other/subagents/agent-a1.jsonl");
+  const { exitCode, stdout } = await run("subagent", "a1");
+  expect([exitCode, stdout.toString()]).toEqual([1, ""]);
+});
+
+test.each([[[]], [["a1"]], [["session", "a1"]], [["subagent"]], [["subagent", ""]], [["repo", ".", "."]]])("exits 2 and lists nothing for the arguments %j", async (args: string[]) => {
   const { run } = configWithLogs("-app/current.jsonl");
   const { exitCode, stdout } = await run(...args);
   expect([exitCode, stdout.toString()]).toEqual([2, ""]);
