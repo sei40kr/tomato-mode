@@ -8,6 +8,17 @@ const transcripts = join(import.meta.dir, "transcripts.sh");
 const audit = join(import.meta.dir, "worktree-audit.sh");
 const git = (cwd: string, ...args: string[]) => $`git -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false ${args}`.cwd(cwd).quiet();
 
+function configWithLogs(...names: string[]) {
+  const config = join(mkdtempSync(join(tmpdir(), "tstack-transcripts-")), "my config");
+  const paths = names.map((name) => join(config, "projects", name));
+  for (const path of paths) {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, "{}\n");
+  }
+  const run = (...args: string[]) => $`${transcripts} ${args}`.env({ ...process.env, CLAUDE_CONFIG_DIR: config, CLAUDE_CODE_SESSION_ID: "current" }).quiet().nothrow();
+  return { paths, run };
+}
+
 async function repoWithMergedWorktree() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "tstack-transcripts-")));
   const [repo, worktree, home] = [join(root, "app"), join(root, "app-wt"), join(root, "my home")];
@@ -26,10 +37,32 @@ async function repoWithMergedWorktree() {
   };
   const env = { ...process.env, HOME: home, CLAUDE_CONFIG_DIR: undefined };
   const bucket = async () => (await $`${audit} -b origin/main ${repo}`.env(env).quiet().text()).split("\n").find((line) => line.endsWith(worktree))?.split("\t")[7];
-  return { root, repo, worktree, log, bucket, list: () => $`${transcripts} ${repo}`.env(env).quiet().nothrow() };
+  return { root, repo, worktree, log, bucket, list: () => $`${transcripts} repo ${repo}`.env(env).quiet().nothrow() };
 }
 
-test("lists sessions of the repository, its folders, and its worktrees, newest first", async () => {
+test("session prints this session's log, not another session's", async () => {
+  const { paths, run } = configWithLogs("-app/current.jsonl", "-app/other.jsonl", "-lib/another.jsonl");
+  expect((await run("session")).stdout.toString()).toBe(`${paths[0]}\n`);
+});
+
+test("session prints the log of the subagent it is given", async () => {
+  const { paths, run } = configWithLogs("-app/current/subagents/agent-a1.jsonl", "-app/current/subagents/agent-a2.jsonl", "-app/current.jsonl");
+  expect((await run("session", "a1")).stdout.toString()).toBe(`${paths[0]}\n`);
+});
+
+test("session exits 1 when there is no log", async () => {
+  const { run } = configWithLogs("-app/other.jsonl");
+  const { exitCode, stdout } = await run("session");
+  expect([exitCode, stdout.toString()]).toEqual([1, ""]);
+});
+
+test.each([[[]], [["a1"]], [["session", "a1", "a2"]]])("exits 2 and lists nothing for the arguments %j", async (args: string[]) => {
+  const { run } = configWithLogs("-app/current.jsonl");
+  const { exitCode, stdout } = await run(...args);
+  expect([exitCode, stdout.toString()]).toEqual([2, ""]);
+});
+
+test("repo lists sessions of the repository, its folders, and its worktrees, newest first", async () => {
   const { repo, worktree, log, list } = await repoWithMergedWorktree();
   const old = log("old.jsonl", repo, 3);
   const recent = log("recent.jsonl", worktree, 1);
@@ -37,14 +70,14 @@ test("lists sessions of the repository, its folders, and its worktrees, newest f
   expect((await list()).stdout.toString().trim().split("\n")).toEqual([recent, middle, old]);
 });
 
-test("leaves out another project whose folder name is the same", async () => {
+test("repo leaves out another project whose folder name is the same", async () => {
   const { root, repo, log, list } = await repoWithMergedWorktree();
   const inside = log("inside.jsonl", join(repo, "src"), 1);
   log("sibling.jsonl", join(root, "app-src"), 1);
   expect((await list()).stdout.toString().trim()).toBe(inside);
 });
 
-test("exits 1 when the repository has no sessions", async () => {
+test("repo exits 1 when the repository has no sessions", async () => {
   const { root, log, list } = await repoWithMergedWorktree();
   log("other.jsonl", join(root, "other"), 1);
   expect((await list()).exitCode).toBe(1);

@@ -75,7 +75,7 @@ if command -v rg >/dev/null 2>&1; then
 	while IFS= read -r log; do
 		session_logs+=("$log")
 		[ -d "${log%.jsonl}" ] && session_logs+=("${log%.jsonl}")
-	done < <("$scripts/transcripts.sh" "$main_wt")
+	done < <("$scripts/transcripts.sh" repo "$main_wt")
 else
 	echo "error: rg not found" >&2
 fi
