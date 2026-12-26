@@ -1,0 +1,24 @@
+A Claude Code on the web session refuses GraphQL, so watch-pr reads GitHub there through tstack's rest.ts.
+
+--- a/skills/tomato-mode/scripts/watch-pr/cli.ts
++++ b/skills/tomato-mode/scripts/watch-pr/cli.ts
+@@ -19,6 +19,7 @@ import {
+   type WatchClock,
+ } from "./policy.ts";
+ import { renderJson, renderPretty } from "./render.ts";
++import { RestGitHubReader } from "./rest.ts";
+ import type * as T from "./types.ts";
+ import { nonEmpty, parsePrNumber } from "./types.ts";
+ export interface CliOptions {
+@@ -158,7 +159,10 @@ export interface CliRuntime {
+ }
+ function realRuntime(): CliRuntime {
+   return {
+-    reader: new GhGitHubReader(),
++    reader:
++      process.env.CLAUDE_CODE_REMOTE === "true"
++        ? new RestGitHubReader()
++        : new GhGitHubReader(),
+     clock: {
+       now: () => performance.now() / 1_000,
+       observedAt: () => new Date().toISOString(),
