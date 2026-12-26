@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "bun:test";
-import { applyPatches, importedSkills, merge, rename, renderMarkdown, skillsClaudeRuns, upstreamTerms } from "./sync.mjs";
+import { applyPatches, importedSkills, merge, rename, renderMarkdown, residualTerms, skillsClaudeRuns, upstreamTerms } from "./sync.mjs";
 
 const buf = (text) => Buffer.from(text);
 
@@ -97,6 +97,16 @@ test("upstreamTerms parses regex literals without running the generator", () => 
   const terms = upstreamTerms(source);
   assert.deepEqual(terms.map((t) => t.key), ["`Task`", '`environment: "cloud"`']);
   assert.ok(terms[1].re.test('environment: "cloud"'));
+});
+
+test("residualTerms finds the cloud agent spellings upstream's list misses", () => {
+  const dir = mkdtempSync(join(tmpdir(), "tstack-test-"));
+  try {
+    writeFileSync(join(dir, "a.md"), "A cloud subagent.\nA cloud-agent URL.\nA cloud session.\n");
+    assert.deepEqual(residualTerms(dir, ["a.md"], []), ["a.md:1: cloud subagent", "a.md:2: cloud subagent"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("applyPatches applies a Patch and reports one whose lines upstream changed", async () => {

@@ -296,6 +296,9 @@ export function upstreamTerms(source) {
   return terms.filter(({ key }) => !["poteto-agent", "inherit-parent", "comment-sicko", "`run_in_background: true`"].includes(key));
 }
 
+// Spellings of Cursor's cloud agents that upstream's list misses.
+const MORE_TERMS = [{ key: "cloud subagent", re: /cloud[ -]subagent|cloud-agent/i }];
+
 export function residualTerms(dir, paths, terms) {
   const allowed = (path, line) => {
     // make-bot-ui is a Gap as a whole, and says so in its Skip line.
@@ -311,7 +314,7 @@ export function residualTerms(dir, paths, terms) {
     readFileSync(file, "utf8")
       .split("\n")
       .forEach((line, index) => {
-        for (const { key, re } of terms) if (re.test(line) && !allowed(path, line)) found.push(`${path}:${index + 1}: ${key}`);
+        for (const { key, re } of [...terms, ...MORE_TERMS]) if (re.test(line) && !allowed(path, line)) found.push(`${path}:${index + 1}: ${key}`);
       });
   }
   return found;

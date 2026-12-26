@@ -25,13 +25,13 @@ Open a task list with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` only when the worker needs access to something on the user's computer, or when you are a subagent or in plan mode, per the Subagents section of the **tomato-mode** skill.
+Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` only when the worker needs access to something on the user's computer, or when you are a subagent or in plan mode, per `../tomato-mode/references/cloud-workers.md`.
 
-Name the commit each worker checks out before it starts, and the pushed branch a cloud worker fetches it from.
+When a worker must start from a non-default pushed branch, name it in the brief.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
-If a worker drops out, rerun its share locally per that section. If that fails too, proceed with N-1 and report the share as unverified.
+If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
