@@ -1,10 +1,17 @@
-Claude Code keeps a task list and spawns subagents with the Agent tool.
+Claude Code keeps a task list and spawns subagents with the Agent tool. tstack's poteto-mode has no disable-model-invocation, so a delegate starts it by name. Reading its file instead would leave the commands that print the user's models unexpanded.
 
 --- a/agents/tomato-agent.md
 +++ b/agents/tomato-agent.md
-@@ -7,4 +7,4 @@ model: claude-opus-5-5-xhigh-fast
+@@ -1,10 +1,10 @@
+ ---
+ name: poteto-agent
+-description: Delegate subagent for code-writing and helper tasks spawned during a `/poteto-mode` run. Use for delegates, not as the runner for `/poteto-mode` itself. Spawn a fresh `poteto-agent` for each new task, and resume one only in the strict cases that poteto-mode's Subagents section names. Reads the `poteto-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `generalPurpose` skips that read and drifts.
++description: Delegate subagent for code-writing and helper tasks spawned during a `/poteto-mode` run. Use for delegates, not as the runner for `/poteto-mode` itself. Spawn a fresh `poteto-agent` for each new task, and resume one only in the strict cases that poteto-mode's Subagents section names. Starts the `pstack:poteto-mode` skill before any work. Substituting `generalPurpose` skips that step and drifts.
+ is_background: true
+ model: claude-opus-5-5-xhigh-fast
+ ---
  
  # Poteto subagent
  
 -You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the todo list, and every Task spawn. You are one of its delegates. Read the `poteto-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you. With no path, before any other work, search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`. Your skill catalog hides this skill, so a missing catalog entry does not mean pstack is absent. If no such file exists, stop and tell your parent. Navigate to a leaf `principle-*` skill whenever you apply that principle.
-+You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the task list, and every subagent it spawns. You are one of its delegates. Read the `poteto-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you. With no path, before any other work, search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`. Your skill catalog hides this skill, so a missing catalog entry does not mean pstack is absent. If no such file exists, stop and tell your parent. Navigate to a leaf `principle-*` skill whenever you apply that principle.
++You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the task list, and every subagent it spawns. You are one of its delegates. Before any work, start the `pstack:poteto-mode` skill with the Skill tool. If it does not start, stop and tell your parent. Navigate to a leaf `principle-*` skill whenever you apply that principle.

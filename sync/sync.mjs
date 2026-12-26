@@ -133,6 +133,10 @@ export function renderMarkdown(path, text, started = new Set()) {
     fields.model = family;
     fields.effort = effort;
   }
+  if ("is_background" in fields) {
+    fields.background = fields.is_background;
+    delete fields.is_background;
+  }
   // Cursor's agent reads the file of a skill that carries disable-model-invocation, but Claude Code refuses to start it.
   // Without a description too, the skill stays out of Claude's skill list, and Claude can still start it by name.
   const [, skill] = path.match(/^skills\/([^/]+)\/SKILL\.md$/) ?? [];
@@ -142,7 +146,7 @@ export function renderMarkdown(path, text, started = new Set()) {
     fields.metadata = { ...fields.metadata, description: fields.description };
     delete fields.description;
   }
-  // The Tomato output style loads tomato-mode through the Skill tool, which this field blocks.
+  // The Tomato output style and tomato-agent start tomato-mode with the Skill tool, which this field blocks.
   if (path === "skills/tomato-mode/SKILL.md") delete fields["disable-model-invocation"];
   return `---\n${Bun.YAML.stringify(fields, null, 2).trimEnd()}\n---\n${rename(swapPaths(swapIdentifiers(text.slice(end + 5))))}`;
 }

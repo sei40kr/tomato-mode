@@ -44,7 +44,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs of the repository and its worktrees under `~/.claude/projects/`, found by a bundled script |
 | Review panels with models from other vendors | codex CLI, gemini CLI, or another Claude model, chosen in `/setup-tstack`\* |
-| `.cursor/skills/`, `~/.cursor/plugins/` | `.claude/skills/`, `~/.claude/plugins/` |
+| `.cursor/skills/` | `.claude/skills/` |
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
 | Bugbot | Any review bot |
 | The cursor-team-kit plugin | The cursor-team-kit skills pstack uses, bundled |

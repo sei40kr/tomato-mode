@@ -2,7 +2,7 @@ Claude Code spawns with the Agent tool, keeps a task list, has agent-team teamma
 
 Each skill that picks a model resolves it inline with `!` and scripts/model.sh in setup-tstack, which prints the role's line from the user's rule, else the default the skill passes it.
 
-Claude Code hides these skills from Claude's skill list, so the text says to start them with the Skill tool by full name.
+Claude Code hides these skills from Claude's skill list, so the text says to start them with the Skill tool by full name. A poteto-agent starts poteto-mode by name too, so its kickoff leaves out this file's path.
 
 --- a/skills/tomato-mode/SKILL.md
 +++ b/skills/tomato-mode/SKILL.md
@@ -28,7 +28,7 @@ Claude Code hides these skills from Claude's skill list, so the text says to sta
  
  - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 -- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
-+- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Another agent starts without the operator's rules, and its skill list leaves out the skills that hold them, so they reach it no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
++- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Another agent starts without the operator's rules, and its skill list leaves out the skills that hold them, so they reach it no other way. Keep the rest of the kickoff to the goal and the task.
  - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
  - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
  - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.

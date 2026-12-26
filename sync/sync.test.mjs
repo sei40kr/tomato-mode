@@ -9,8 +9,8 @@ const buf = (text) => Buffer.from(text);
 
 test("renderMarkdown edits the parsed frontmatter and swaps only paths and names in the body", () => {
   assert.equal(
-    renderMarkdown("agents/tomato-agent.md", "---\nname: poteto-agent\nmodel: claude-opus-5-5-xhigh-fast\n---\nCall `Task` as `generalPurpose` or `AskQuestion` on `claude-opus-5-5-xhigh-fast` and read ~/.cursor/plugins/ for pstack.\n"),
-    "---\nname: tomato-agent\nmodel: opus\neffort: xhigh\n---\nCall `Task` as `general-purpose` or `AskUserQuestion` on `opus xhigh` and read ~/.claude/plugins/ for tstack.\n",
+    renderMarkdown("agents/tomato-agent.md", "---\nname: poteto-agent\nis_background: true\nmodel: claude-opus-5-5-xhigh-fast\n---\nCall `Task` as `generalPurpose` or `AskQuestion` on `claude-opus-5-5-xhigh-fast` and read ~/.cursor/plugins/ for pstack.\n"),
+    "---\nname: tomato-agent\nmodel: opus\neffort: xhigh\nbackground: true\n---\nCall `Task` as `general-purpose` or `AskUserQuestion` on `opus xhigh` and read ~/.claude/plugins/ for tstack.\n",
   );
   assert.equal(renderMarkdown("skills/tomato-mode/SKILL.md", "---\nname: s\ndisable-model-invocation: true\n---\nBody.\n"), "---\nname: s\n---\nBody.\n");
 });

@@ -17,7 +17,7 @@ When this file, a playbook, or another tstack skill tells you to run a tstack sk
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Another agent starts without the operator's rules, and its skill list leaves out the skills that hold them, so they reach it no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `tomato-agent`.
+- Starting any agent, whether an `Agent` subagent or an agent-team teammate → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Another agent starts without the operator's rules, and its skill list leaves out the skills that hold them, so they reach it no other way. Keep the rest of the kickoff to the goal and the task.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
