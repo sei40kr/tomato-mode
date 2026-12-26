@@ -25,7 +25,7 @@ Open a task list with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` for a worker that cannot run in the cloud, and for every worker when you are a subagent or in plan mode. Never leave `isolation` out, because the worker would then share your checkout. Follow the Subagents section of the **tomato-mode** skill, which says when a worker goes local, what a cloud worker checks first, and what to do when one is blocked or goes silent.
+Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` only when the worker needs access to something on the user's computer, or when you are a subagent or in plan mode, per the Subagents section of the **tomato-mode** skill.
 
 Name the commit each worker checks out before it starts, and the pushed branch a cloud worker fetches it from.
 
