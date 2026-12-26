@@ -41,6 +41,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Always-applied rule `~/.cursor/rules/pstack-models.mdc` | `~/.claude/tstack-models.md`, which each skill that picks a model injects with `` !`command` `` when it loads, falling back to the default per role |
 | The agent, told in `poteto-mode`, asks you once per session to rerun `/setup-pstack` when an older setup wrote the rule | A `SessionStart` hook that asks you to rerun `/tstack:setup-tstack` when an older setup wrote the rule |
 | Cloud agents | Claude Code on the web sessions, started with `isolation: "remote"`, or subagents in local worktrees for work the cloud cannot do |
+| Built-in `/in-cloud` | `/tstack:in-cloud`, a skill of tstack's own |
 | Decision trail in the root agent's store (Autopilot-full) | Comments on each PR |
 | Project workers | Agent subagents or agent-team teammates |
 | Agent transcripts | Session logs of the repository and its worktrees under `~/.claude/projects/`, found by a bundled script |

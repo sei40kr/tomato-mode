@@ -1,4 +1,4 @@
-pstack's README is not imported. tstack installs from its own marketplace in Claude Code, bundles deslop, control-cli, and control-ui, and keeps a task list. The output style tstack:Tomato stands in for a Custom Mode, Claude Code on the web for cloud agents, and /loop for Cursor's babysit skill.
+pstack's README is not imported. tstack installs from its own marketplace in Claude Code, bundles deslop, control-cli, and control-ui, and keeps a task list. The output style tstack:Tomato stands in for a Custom Mode, Claude Code on the web for cloud agents, and /loop for Cursor's babysit skill. tstack adds its own `/in-cloud` skill.
 
 --- a/skills/tomato-help/SKILL.md
 +++ b/skills/tomato-help/SKILL.md
@@ -54,16 +54,17 @@ pstack's README is not imported. tstack installs from its own marketplace in Cla
  
  ## Pick a skill
  
-@@ -78,7 +78,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
+@@ -78,7 +78,8 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
  | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
  | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
  | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 -| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |
 +| Run parallel checks over slices, or race workers, in Claude Code on the web sessions | [`/swarm`](../swarm/SKILL.md) |
++| Hand one task to a Claude Code on the web session and keep this chat free | [`/in-cloud`](../in-cloud/SKILL.md) |
  | Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
  | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
  | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
-@@ -115,8 +115,7 @@ Close calls:
+@@ -115,8 +116,7 @@ Close calls:
  
  Not in pstack:
  
@@ -73,7 +74,7 @@ pstack's README is not imported. tstack installs from its own marketplace in Cla
  - pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
  
  ## Playbooks and principles
-@@ -130,9 +129,9 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
+@@ -130,9 +130,9 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
  - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
  - "run the eval playbook" runs Eval.
  
@@ -85,7 +86,7 @@ pstack's README is not imported. tstack installs from its own marketplace in Cla
  
  Principles are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.
  
-@@ -140,12 +139,12 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
+@@ -140,12 +140,12 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
  
  | Symptom | Fix |
  |---|---|
