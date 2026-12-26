@@ -49,6 +49,7 @@ pstack relies on Cursor features. tstack replaces each with the Claude Code feat
 | Built-in `create-skill` | `skill-creator` skill, installed separately |
 | Bugbot | Any review bot |
 | The cursor-team-kit plugin | The cursor-team-kit skills pstack uses, bundled |
+| `watch-pr`, wherever the agent runs | `watch-pr` on your machine; PR notifications (`subscribe_pr_activity`) in a Claude Code on the web session, or polling where the [Claude GitHub App](https://github.com/apps/claude) is not installed |
 | Automations | None; those steps are skipped\* |
 
 \* Not done yet.
