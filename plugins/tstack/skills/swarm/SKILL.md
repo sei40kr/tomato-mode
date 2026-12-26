@@ -25,7 +25,7 @@ Open a task list with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` only when the worker needs access to something on the user's computer, or when you are a subagent or in plan mode, per `../tomato-mode/references/cloud-workers.md`.
+Spawn all N workers in one message with `subagent_type: general-purpose`, `isolation: "remote"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `isolation: "worktree"` only when the worker needs access to something on the user's computer, or when you are a subagent or in plan mode. Read `../tomato-mode/references/cloud-workers.md` before you spawn them.
 
 When a worker must start from a non-default pushed branch, name it in the brief.
 
