@@ -60,7 +60,7 @@ pstack's README is not imported. tstack installs from its own marketplace in Cla
  | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 -| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |
 +| Run parallel checks over slices, or race workers, in Claude Code on the web sessions | [`/swarm`](../swarm/SKILL.md) |
-+| Hand one task to a Claude Code on the web session and keep this chat free | [`/in-cloud`](../in-cloud/SKILL.md) |
++| Run one task in a Claude Code on the web session | [`/in-cloud`](../in-cloud/SKILL.md) |
  | Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
  | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
  | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
