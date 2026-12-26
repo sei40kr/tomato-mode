@@ -81,6 +81,8 @@ const NOT_RUN = [
   ["create-formal-verification-skill", "maintain-formal-verification-skill"],
   ["create-verification-skill", "maintain-verification-skill"],
   ["recall", "automate-me"],
+  // Says that its cloud rules cover the worker in-cloud starts.
+  ["tomato-mode", "in-cloud"],
 ];
 
 // The skills in `tree` that another skill or an agent tells Claude to run, so that Claude has to be able to start them.
